@@ -162,17 +162,20 @@
         </div>
 
         <div style="grid-column:1/-1">
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-            <button class="btn btn--outline btn--sm" id="amortToggle" type="button" aria-expanded="false" aria-controls="amortWrap">
-              <span>Show amortisation table</span>
-            </button>
-            <button class="btn btn--outline btn--sm" id="rpPdf" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-              <span>Download PDF</span>
-            </button>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <h3 style="margin:0">Year-by-year schedule*</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button class="btn btn--outline btn--sm" id="amortToggle" type="button" aria-expanded="true" aria-controls="amortWrap">
+                <span>Hide amortisation table</span>
+              </button>
+              <button class="btn btn--outline btn--sm" id="rpPdf" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                <span>Download PDF</span>
+              </button>
+            </div>
           </div>
-          <p class="err" id="rpPdfErr" role="alert" style="display:none;margin:12px 0 0">The PDF could not be created just now. Please try again, or use your browser&rsquo;s Print &rarr; Save as PDF.</p>
-          <div class="table-wrap" id="amortWrap" hidden>
+          <p class="err" id="rpPdfErr" role="alert" style="display:none;margin:0 0 12px">The PDF could not be created just now. Please try again, or use your browser&rsquo;s Print &rarr; Save as PDF.</p>
+          <div class="table-wrap" id="amortWrap">
             <table class="amort">
               <caption class="sr-only">Yearly amortisation schedule</caption>
               <thead><tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Closing balance</th></tr></thead>

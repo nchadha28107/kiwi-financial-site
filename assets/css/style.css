@@ -241,6 +241,9 @@ p { margin: 0 0 1.1em; }
   box-shadow: var(--shadow-lg); padding: 10px;
   opacity: 0; visibility: hidden; transform: translateY(10px);
   transition: all var(--t-fast);
+  /* Long menus (Services has 7 items) scroll instead of running off short screens or zoomed-in browsers. */
+  max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px);
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .nav-item:hover .dropdown, .nav-item:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
 .dropdown a {

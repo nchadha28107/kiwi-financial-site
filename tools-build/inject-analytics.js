@@ -21,8 +21,7 @@ for (const file of walk(ROOT)) {
   if (html.includes('assets/js/config.js')) continue;
 
   const tags =
-    `<script src="${root}assets/js/config.js"></script>\n` +
-    `<script src="${root}assets/js/analytics.js" defer></script>\n`;
+    `<script src="${root}assets/js/config.js"></script>\n`;
 
   // must run before site.js so kfs:ready listeners are registered in time
   const marker = `<script src="${root}assets/js/site.js" defer></script>`;

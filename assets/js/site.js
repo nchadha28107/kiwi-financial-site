@@ -61,6 +61,17 @@
   };
   window.KFSPhone = KFSPhone;
 
+  /* The lead sender is only needed when the call-back popup is submitted, so load it on demand. */
+  function loadLeadTransport() {
+    if (window.KFSLead) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = R + 'assets/js/lead-transport.js';
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('lead_transport_load_failed')); };
+      document.head.appendChild(s);
+    });
+  }
   /* ---------------------------------------------------------------- CRO furniture */
   function buildCro() {
     if (document.body.hasAttribute('data-no-cro')) return;
@@ -83,6 +94,7 @@
               '<input class="txt" type="text" id="croName" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>' +
             '<div class="field" style="margin-bottom:18px"><label for="croPhone">Phone number</label>' +
               '<input type="tel" id="croPhone" name="phone" autocomplete="tel" required><p class="err">Please enter a valid NZ phone number.</p></div>' +
+            '<p class="err" id="croError" role="alert" style="display:none;margin:0 0 12px">We could not send that just now. Please call <a href="' + TEL + '">' + PHONE + '</a> and we will help straight away.</p>' +
             '<button class="btn btn--cta btn--block" type="submit">Request my call back</button>' +
             '<p class="trust-row" style="margin-top:16px;justify-content:center">' +
               '<span>' + I.check + 'Free service</span><span>' + I.check + '100% independent</span></p>' +
@@ -261,8 +273,43 @@
         if (!valid) ok = false;
       });
       if (!ok) return;
-      form.hidden = true;
-      document.getElementById('croDone').hidden = false;
+
+      var name = document.getElementById('croName').value.trim();
+      var phone = document.getElementById('croPhone').value.trim();
+      var btn = form.querySelector('button[type="submit"]');
+      var err = document.getElementById('croError');
+      var label = btn.textContent;
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = 'Sending...'; err.style.display = 'none';
+
+      var when = new Date().toLocaleString('en-NZ', { timeZone: 'Pacific/Auckland' });
+      var payload = {
+        goal: 'Call-back request',
+        goalId: 'callback',
+        details: {},
+        contact: { name: name, phone: phone, email: '', callTime: 'Anytime' },
+        submittedAt: new Date().toISOString(),
+        source: location.origin + location.pathname,
+        device: /Mobi|Android/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+        notification: {
+          subject: 'Call-back request - ' + name + ' - ' + phone,
+          emailBody: ['TYPE:      Call-back request (popup)', 'NAME:      ' + name, 'PHONE:     ' + phone,
+            'PAGE:      ' + location.pathname, 'SUBMITTED: ' + when + ' NZT'].join('\n'),
+          sms: 'Call-back request: ' + name + ' | Call: ' + phone,
+          tel: window.KFSPhone.e164(phone)
+        }
+      };
+
+      loadLeadTransport().then(function () {
+        return window.KFSLead.send(payload);
+      }).then(function () {
+        form.hidden = true;
+        document.getElementById('croDone').hidden = false;
+      }).catch(function () {
+        err.style.display = 'block';
+      }).then(function () {
+        btn.disabled = false; btn.textContent = label;
+      });
     });
   }
 

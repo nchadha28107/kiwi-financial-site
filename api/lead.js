@@ -74,8 +74,7 @@ async function sendAutoReply(p) {
       font-size:13px;white-space:pre-wrap">${esc(p.notification.emailBody.split('---')[1] || p.goal)}</pre>
     <p>Can't wait? Call us on <a href="tel:+64273030000" style="color:#00B89C"><strong>027 303 0000</strong></a>.</p>
     <p style="color:#6B8099;font-size:12px;line-height:1.6;border-top:1px solid #E3EBF3;padding-top:14px">
-      Kiwi Financial Solutions is a registered Financial Advice Provider under the Financial Markets
-      Conduct Act 2013. This enquiry is not a loan application and no credit check has been performed.
+      Kiwi Financial Solutions Limited (FSP1005296) is authorised under the financial advice provider licence of Link Financial Group 2022 Limited (FSP1004590). This enquiry is not a loan application and no credit check has been performed.
       Lending criteria apply.</p>
   </div>`;
 

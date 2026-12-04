@@ -19,6 +19,12 @@
   var EJS = CFG.emailjs || {};
   var emailjsReady = null;
 
+  function isLocal() { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(w.location.hostname) || w.location.protocol === 'file:'; }
+  function devLog(p) {
+    console.info('[KFS lead - local preview, not emailed]\n' + p.notification.subject + '\n\n' + p.notification.emailBody);
+    return new Promise(function (res) { setTimeout(res, 600); });
+  }
+
   function hasServerless() { return !!CFG.endpoint; }
   function hasEmailJs() { return !!(EJS.publicKey && EJS.serviceId && EJS.adviserTemplateId); }
 
@@ -61,8 +67,14 @@
     };
   }
 
+  function endpointUrl() {
+    var ep = CFG.endpoint;
+    if (/^(https?:)?\/\//.test(ep) || ep.charAt(0) === '/') return ep;
+    return (d.documentElement.getAttribute('data-root') || '') + ep;
+  }
+
   function viaServerless(p) {
-    return fetch(CFG.endpoint, {
+    return fetch(endpointUrl(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(p)
@@ -92,10 +104,17 @@
       if (hasServerless()) {
         return viaServerless(payload).catch(function (err) {
           if (hasEmailJs()) return viaEmailJs(payload);
+          // Local preview has no PHP, so log the lead instead of failing. Never applies on the live site.
+          if (isLocal()) return devLog(payload);
           throw err;
         });
       }
       if (hasEmailJs()) return viaEmailJs(payload);
+
+      // On the live site a lead must never be reported as sent when nothing can deliver it.
+      if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(w.location.hostname) && w.location.protocol !== 'file:') {
+        return Promise.reject(new Error('no_lead_transport_configured'));
+      }
 
       console.info('[KFS lead - no transport configured]\n' + payload.notification.subject +
         '\n\n' + payload.notification.emailBody + '\n\nSMS: ' + payload.notification.sms);

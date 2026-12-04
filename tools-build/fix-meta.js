@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const DESCS = {
   'about.html': 'Kiwi Financial Solutions is a 100% independent mortgage adviser in Auckland. No bank owns us, so we compare 15+ NZ lenders and recommend what fits.',
   'contact.html': 'Talk to an independent mortgage adviser in Auckland. Call 027 303 0000, email us, or send a message and we\u2019ll reply within one business day.',
-  'tools/rates.html': 'Compare today\u2019s advertised home loan rates across 11 NZ lenders - floating, 6 month, 1, 2, 3 and 5 year fixed, with cash contributions.'
+  'tools/rates.html': 'Compare today\u2019s advertised home loan rates across NZ lenders - floating, 6 month, 1, 2, 3 and 5 year fixed, with cash contributions.'
 };
 
 let n = 0;

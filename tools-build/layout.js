@@ -60,25 +60,18 @@ const TOOL_BLURB_LONG = {
 const TEAM = [
   {
     slug: 'pankaj', name: 'Pankaj Chhabra', initials: 'PC',
-    role: 'Director & Principal Adviser',
+    role: 'Director and Principal Adviser',
+    phone: '+64 27 303 0000', tel: '+64273030000',
     short: 'Close to 10 years in lending \u2014 including one of the big four banks \u2014 now giving genuinely independent advice.',
-    bio: 'After spending close to 10 years in the lending industry gaining experience in consumer and commercial loans, ' +
-      'along with working for one of the big four banks, Pankaj decided to go out on his own to provide independent ' +
-      'financial advice to clients. His passion for property and construction/development, combined with deep knowledge ' +
-      'of the lending industry, is what makes him stand out \u2014 he can provide insights and find solutions for complex ' +
-      'cases to get the best result for his clients. He believes that \u201CEveryone deserves a home\u201D and genuinely ' +
-      'loves helping his clients, as his client reviews make clear.',
+    bio: 'After spending close to 10 years in the lending industry gaining experience in consumer and commercial loans along with working for one of the big 4 banks, Pankaj decided to go on his own to provide independent financial advice to clients. His passion for property and construction/development and the deep knowledge of lending industry, make him stand out from the competition as he can provide insights and find solutions for complex cases to get the best results for his clients. He believes that \u201CEveryone deserves a home\u201D and genuinely loves helping his clients, understandably his client reviews/testimonials are self-explanatory.',
     tags: ['Residential lending', 'Construction & development', 'Commercial', 'Complex cases']
   },
   {
     slug: 'rishabh', name: 'Rishabh Rastogi', initials: 'RR',
-    role: 'Client Relationship Manager',
+    role: 'Financial Adviser',
+    phone: '+64 210 819 2991', tel: '+642108192991',
     short: 'Over 11 years in sales and customer service, focused on making the lending journey feel effortless.',
-    bio: 'With over 11 years of experience in sales and customer service, Rishabh is skilled in identifying customer ' +
-      'needs and building client relationships to ease their overall journey. Coming from a payments background, he ' +
-      'understands the importance of a hand-holding process to support clients and achieve the desired result. He ' +
-      'believes sales and service go hand in hand and that communication is the key \u2014 but customer satisfaction ' +
-      'is paramount.',
+    bio: 'With over 11 years of experience in Sales and Customer Services, Rishabh is skilled in identifying customer needs and building client relationships to ease their overall journey. Coming from a Payments background, he understands the importance of hand-holding process to support clients and achieve desired results. He believes Sales and Service goes hand in hand and communication is the Key, but customer satisfaction is paramount.',
     tags: ['Client care', 'Applications', 'Settlement support']
   }
 ];
@@ -139,7 +132,7 @@ function header(R, page) {
           `<li class="nav-item"><a class="nav-link" href="${R}tools/index.html"${cur('tools')}>Tools${I.chev}</a>` +
             `<div class="dropdown">${dropdown(R, TOOLS, 'tools')}` +
             `<a href="${R}tools/rates.html"><span class="ico">${I.chart}</span>` +
-            '<span><strong>Today\u2019s Rates</strong><span>Compare advertised rates across 11 NZ lenders.</span></span></a>' +
+            '<span><strong>Today\u2019s Rates</strong><span>Compare advertised rates across NZ lenders.</span></span></a>' +
             '</div></li>' +
           `<li class="nav-item"><a class="nav-link" href="${R}about.html"${cur('about')}>About</a></li>` +
           `<li class="nav-item"><a class="nav-link" href="${R}contact.html"${cur('contact')}>Contact</a></li>` +
@@ -177,11 +170,6 @@ function footer(R) {
         '<div class="footer__grid">' +
           `<div class="footer__brand">${logo(R, 160)}` +
             '<p>Independent mortgage advisers in Auckland. We compare 15+ lenders so you get the right loan - not just the one your bank sells.</p>' +
-            '<div class="socials">' +
-              `<a href="https://www.facebook.com/" aria-label="Facebook" rel="noopener noreferrer" target="_blank">${I.fb}</a>` +
-              `<a href="https://www.linkedin.com/" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">${I.li}</a>` +
-              `<a href="https://www.instagram.com/" aria-label="Instagram" rel="noopener noreferrer" target="_blank">${I.ig}</a>` +
-            '</div>' +
           '</div>' +
           `<div><h5>Services</h5>${SERVICES.map((s) => `<a href="${R}services/${s.slug}.html">${s.name}</a>`).join('')}</div>` +
           `<div><h5>Tools</h5>${TOOLS.map((s) => `<a href="${R}tools/${s.slug}.html">${s.name}</a>`).join('')}` +
@@ -199,12 +187,13 @@ function footer(R) {
 
         '<div class="footer__legal">' +
           '<div class="links">' +
+            `<a href="${R}about.html">About Us</a>` +
             `<a href="${R}legal/disclaimer.html">Website Disclaimer</a>` +
             `<a href="${R}legal/privacy.html">Privacy Policy</a>` +
-            `<a href="${R}legal/important-information.html">Important Information</a>` +
             `<a href="${R}legal/disclosure.html">Disclosure Statement</a>` +
           '</div>' +
-          '<p>Kiwi Financial Solutions is a registered Financial Advice Provider under the Financial Markets Conduct Act 2013. ' +
+          '<p>Link Financial Group 2022 Limited (FSP1004590) holds a licence issued by the Financial Markets Authority to provide financial advice. ' +
+          'Kiwi Financial Solutions Limited (FSP1005296) is authorised by that licence to provide financial advice. ' +
           'A copy of our disclosure statement is available free of charge on request. Information on this website is general in nature ' +
           'and does not take your personal circumstances into account. It is not personalised financial advice. ' +
           'All lending is subject to lender criteria, responsible lending obligations under the CCCFA, and approval. ' +
@@ -249,6 +238,7 @@ function teamGrid(R, variant) {
       `<span class="team-card__fallback" aria-hidden="true">${p.initials}</span></span>` +
       `<h3 class="team-card__name">${p.name}</h3>` +
       `<p class="team-card__role">${p.role}</p>` +
+      `<a class="team-card__phone" href="tel:${p.tel}" data-track="call_click" data-track-from="team-${p.slug}">${I.phone}${p.phone}</a>` +
       `<p class="team-card__bio">${full ? p.bio : p.short}</p>` +
       `<ul class="team-card__tags">${p.tags.map((t) => `<li>${t}</li>`).join('')}</ul>` +
       '</article>';

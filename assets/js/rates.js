@@ -111,6 +111,9 @@
       .sort(function (a, b) { return a.net - b.net; });
   }
 
+  /* Lenders eligible for the home-page Live lender comparison (top three). SBS is deliberately excluded. */
+  var HERO_LENDERS = ['anz', 'asb', 'bnz', 'kiwibank', 'westpac'];
+
   var best = marketLow;
   w.KFSRates = {
     onReady: onReady,
@@ -337,7 +340,8 @@
         return;
       }
 
-      var rows = st.data.rows.filter(function (r) { return r.fixed_1y != null; })
+      // Hero panel ranks only our focus lenders. Other lenders stay in the ticker, table and calculators.
+      var rows = st.data.rows.filter(function (r) { return r.fixed_1y != null && HERO_LENDERS.indexOf(r.slug) !== -1; })
         .sort(function (a, b) { return a.fixed_1y - b.fixed_1y; });
       var top = rows.slice(0, 3);
 
@@ -358,7 +362,7 @@
       }
 
       // Difference between the sharpest and the dearest 1-year rate, on a $750k loan.
-      var spread = rows[rows.length - 1].fixed_1y - rows[0].fixed_1y;
+      var spread = rows.length ? rows[rows.length - 1].fixed_1y - rows[0].fixed_1y : 0;
       var saving = Math.round(750000 * spread / 100);
       var label = document.getElementById('heroSaveLabel');
       var out = document.getElementById('heroSpread');

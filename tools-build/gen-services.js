@@ -414,7 +414,6 @@ const page = (s) => `${head(s)}
 
 <div data-component="footer"></div>
 <script src="../assets/js/config.js"></script>
-<script src="../assets/js/analytics.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

@@ -84,7 +84,7 @@ const WHY_POINTS = [
   ['One application, every lender', 'We do the shopping around so your credit file is not hit repeatedly.'],
   ['Jargon-free, in plain English', 'You will always understand what you are signing and why.'],
   // Wording follows the Disclosure Statement: fees are the exception and are agreed in advance.
-  ['Usually no fee to you', 'We are generally paid by the lender you choose. If a fee applies to your situation, we discuss and agree it with you before we go ahead.']
+  ['Usually no fee to you', 'The lender pays us a commission, and it does not change your rate. If a fee ever applies, we agree it with you first.']
 ];
 
 const INDEPENDENCE_POINTS = [

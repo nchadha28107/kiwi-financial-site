@@ -39,7 +39,8 @@
     "name": "TSB",
     "colour": "#00447C",
     "logo": "assets/logos/tsb.svg",
-    "invert": false
+    "invert": false,
+    "recommend": false
   },
   {
     "slug": "sbs",
@@ -60,27 +61,23 @@
     "name": "Heartland Bank",
     "colour": "#0A2642",
     "logo": "assets/logos/heartland.svg",
-    "invert": false
+    "invert": false,
+    "recommend": false
   },
   {
     "slug": "icbc",
     "name": "ICBC New Zealand",
     "colour": "#C8102E",
     "logo": "assets/logos/icbc.jpg",
-    "invert": false
+    "invert": false,
+    "recommend": false
   },
   {
     "slug": "boc",
     "name": "Bank of China NZ",
     "colour": "#A3122B",
     "logo": "assets/logos/boc.png",
-    "invert": false
-  },
-  {
-    "slug": "resimac",
-    "name": "Resimac",
-    "colour": "#1A3C5E",
-    "logo": "assets/logos/resimac.svg",
-    "invert": false
+    "invert": false,
+    "recommend": false
   }
 ]

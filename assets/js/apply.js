@@ -76,9 +76,9 @@ document.addEventListener('kfs:ready', function () {
   if (aside) {
     aside.innerHTML = [
       ['No credit check to enquire', 'This leaves no mark on your credit file.'],
-      ['Free service', 'The lender pays us, and we disclose exactly how.'],
+      ['Free expert advice', 'We are usually paid by the lender. If a fee applies, we agree it with you first.'],
       ['100% independent', 'No bank owns us, so no product gets pushed.'],
-      ['15+ lenders compared', 'One conversation, the whole market.']
+      ['35+ lenders compared', 'One conversation, the whole market.']
     ].map(function (p) {
       return '<li><span class="tick">' + I.check + '</span><span><b>' + p[0] + '</b><span>' + p[1] + '</span></span></li>';
     }).join('');
@@ -174,12 +174,8 @@ document.addEventListener('kfs:ready', function () {
       var total = state.details[f.lvrAgainst] || 0;
       if (!badge || !total) return;
       var lvr = Math.max(0, Math.min(100, (total - v) / total * 100));
-      var tier = lvr < 70 ? ['is-excellent', 'excellent']
-        : lvr <= 80 ? ['is-good', 'good']
-        : lvr <= 85 ? ['is-ok', 'manageable']
-        : ['is-talk', 'let\u2019s talk'];
-      badge.className = 'lvr-badge ' + tier[0];
-      badge.textContent = 'LVR ' + Math.round(lvr) + '% \u2014 ' + tier[1];
+      badge.className = 'lvr-badge';
+      badge.textContent = 'LVR ' + Math.round(lvr) + '%';
       state.details._lvr = Math.round(lvr);
     });
   }

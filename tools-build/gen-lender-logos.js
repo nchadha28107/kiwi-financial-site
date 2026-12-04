@@ -18,7 +18,6 @@ const LENDERS = [
   { slug: 'heartland', name: 'Heartland Bank', mark: 'Heartland', colour: '#6B2C91' },
   { slug: 'icbc', name: 'ICBC New Zealand', mark: 'ICBC', colour: '#C8102E' },
   { slug: 'boc', name: 'Bank of China NZ', mark: 'BOC', colour: '#A3122B' },
-  { slug: 'resimac', name: 'Resimac', mark: 'Resimac', colour: '#1A3C5E' }
 ];
 
 const W = 120, H = 48;

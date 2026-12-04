@@ -216,6 +216,8 @@
     var tableToggle = $('#amortToggle', box);
     var tableWrap = $('#amortWrap', box);
 
+    var last = null; // latest inputs + results, used by the PDF export
+
     function render() {
       var price = parseNum(priceR.value);
       var deposit = Math.min(parseNum(depR.value), price);
@@ -229,6 +231,7 @@
       var pp = FREQ[freq];
 
       var res = schedule(loan, rate, years, pp);
+      last = { price: price, deposit: deposit, loan: loan, lvr: lvr, rate: rate, years: years, freq: freq, res: res };
 
       setText('#outPayment', money2.format(res.payment), box);
       setText('#outFreq', FREQ_LABEL[freq], box);
@@ -274,6 +277,9 @@
       });
     }
 
+    wirePdf($('#rpPdf', box), $('#rpPdfErr', box), function () { return last; }, repaymentPdf,
+      'kiwi-financial-repayment-estimate.pdf');
+
     render();
   }
 
@@ -288,39 +294,64 @@
     var termR = $('#rfTermRange', box), termT = $('#rfTermText', box);
     var newR = $('#rfNewRange', box), newT = $('#rfNewText', box);
     var feeR = $('#rfFeeRange', box), feeT = $('#rfFeeText', box);
+    var feeField = $('#rfFeeField', box);
+    // Switching costs start empty on purpose: a pre-filled figure anchors people on a number that may be far
+    // from their real break fee. Results that depend on costs stay hidden until the user enters a value (0 is valid).
+    var feeEntered = false;
 
     function render() {
       var bal = parseNum(balR.value);
       var years = parseNum(termR.value);
       var oldRate = parseNum(curR.value);
       var newRate = parseNum(newR.value);
-      var fees = parseNum(feeR.value);
+      var fees = feeEntered ? parseNum(feeR.value) : 0;
+      var freq = radioValue('rfFreq', box) || 'monthly';
+      var pp = FREQ[freq];
 
-      var oldRes = schedule(bal, oldRate, years, 12);
-      var newRes = schedule(bal, newRate, years, 12);
+      var oldRes = schedule(bal, oldRate, years, pp);
+      var newRes = schedule(bal, newRate, years, pp);
 
-      var monthlySaving = oldRes.payment - newRes.payment;
-      var annualSaving = monthlySaving * 12;
+      var periodSaving = oldRes.payment - newRes.payment;
+      var annualSaving = periodSaving * pp;
+      var monthlyEquivalent = annualSaving / 12;
       var lifetimeSaving = (oldRes.totalRepaid - newRes.totalRepaid) - fees;
-      var breakEven = monthlySaving > 0 ? fees / monthlySaving : Infinity;
+      var breakEven = monthlyEquivalent > 0 ? fees / monthlyEquivalent : Infinity; // in months
 
       setText('#rfOldPay', money2.format(oldRes.payment), box);
       setText('#rfNewPay', money2.format(newRes.payment), box);
-      setText('#rfMonthly', money2.format(Math.max(0, monthlySaving)), box);
+      setText('#rfMonthly', money2.format(Math.max(0, periodSaving)), box);
+      setText('#rfPer', FREQ_LABEL[freq], box);
+      $$('.rf-freq', box).forEach(function (el) { el.textContent = FREQ_LABEL[freq]; });
       setText('#rfAnnual', money.format(Math.max(0, annualSaving)), box);
-      setText('#rfLifetime', money.format(Math.max(0, lifetimeSaving)), box);
       setText('#rfInterestSaved', money.format(Math.max(0, oldRes.totalInterest - newRes.totalInterest)), box);
-      setText('#rfBreakEven', isFinite(breakEven) && breakEven > 0
-        ? Math.ceil(breakEven) + (Math.ceil(breakEven) === 1 ? ' month' : ' months')
-        : (fees === 0 ? 'Immediate' : 'No saving at this rate'), box);
+
+      if (feeField) feeField.classList.toggle('invalid', !feeEntered);
+      if (!feeEntered) {
+        setText('#rfLifetime', 'Enter your costs', box);
+        setText('#rfBreakEven', 'Enter your costs', box);
+      } else {
+        setText('#rfLifetime', money.format(Math.max(0, lifetimeSaving)), box);
+        setText('#rfBreakEven', isFinite(breakEven) && breakEven > 0
+          ? Math.ceil(breakEven) + (Math.ceil(breakEven) === 1 ? ' month' : ' months')
+          : (fees === 0 && periodSaving > 0 ? 'Immediate' : 'No saving at this rate'), box);
+      }
+
+      // No asterisk on a prompt such as "Enter your costs"; it belongs on a figure.
+      ['#rfLifetime', '#rfBreakEven'].forEach(function (sel) {
+        var el = $(sel, box); if (el) el.classList.toggle('no-star', !feeEntered);
+      });
 
       var verdict = $('#rfVerdict', box);
       if (verdict) {
-        if (monthlySaving <= 0) {
+        if (periodSaving <= 0) {
           verdict.textContent = 'Your current rate is already lower. Talk to us about restructuring instead of switching.';
           verdict.className = 'disclaimer';
+        } else if (!feeEntered) {
+          verdict.textContent = 'Enter your break fees and switching costs to see your total saving and break-even point.';
+          verdict.className = 'disclaimer';
         } else {
-          verdict.textContent = 'Switching could put ' + money.format(annualSaving) + ' a year back in your pocket. Cash-back offers from lenders may improve this further.';
+          verdict.textContent = 'Switching could save you an estimated ' + money.format(annualSaving) +
+            ' a year*. Cash contributions from lenders may improve this further.';
           verdict.className = 'nudge';
         }
       }
@@ -335,7 +366,27 @@
     link(curR, curT, render, function (v) { return v.toFixed(2); });
     link(termR, termT, render, function (v) { return String(Math.round(v)); });
     link(newR, newT, render, function (v) { return v.toFixed(2); });
-    link(feeR, feeT, render);
+
+    // Fee field: not wired through link(), because link() always writes a number back and would turn
+    // an empty box into "0" - the user has to choose that value themselves.
+    if (feeR && feeT) {
+      feeT.addEventListener('input', function () {
+        feeEntered = feeT.value.trim() !== '';
+        if (feeEntered) feeR.value = clamp(parseNum(feeT.value), parseNum(feeR.min), parseNum(feeR.max));
+        render();
+      });
+      feeT.addEventListener('blur', function () {
+        if (!feeEntered) return;
+        feeR.value = clamp(parseNum(feeT.value), parseNum(feeR.min), parseNum(feeR.max));
+        feeT.value = num.format(parseNum(feeR.value));
+      });
+      feeR.addEventListener('input', function () {
+        feeEntered = true;
+        feeT.value = num.format(parseNum(feeR.value));
+        render();
+      });
+    }
+    $$('input[name="rfFreq"]', box).forEach(function (el) { el.addEventListener('change', render); });
     render();
   }
 
@@ -349,12 +400,14 @@
     var rateR = $('#amRateRange', box), rateT = $('#amRateText', box);
     var termR = $('#amTermRange', box), termT = $('#amTermText', box);
     var body = $('#amBody', box);
+    var last = null; // latest inputs + results, used by the PDF export
 
     function render() {
       var amount = parseNum(amtR.value);
       var rate = parseNum(rateR.value);
       var years = parseNum(termR.value);
       var res = schedule(amount, rate, years, 12);
+      last = { amount: amount, rate: rate, years: years, res: res };
 
       setText('#amPayment', money2.format(res.payment), box);
       setText('#amInterest', money.format(res.totalInterest), box);
@@ -376,9 +429,203 @@
     link(amtR, amtT, render);
     link(rateR, rateT, render, function (v) { return v.toFixed(2); });
     link(termR, termT, render, function (v) { return String(Math.round(v)); });
+
+    wirePdf($('#amPdf', box), $('#amPdfErr', box), function () { return last; }, schedulePdf,
+      'kiwi-financial-amortisation-schedule.pdf');
+
     render();
   }
 
+  /* ------------------------------------------------------------- PDF export */
+  var PDF_DISCLAIMER = 'These results are estimates for illustration only. They are not a quote, a pre-approval, ' +
+    'an offer of finance or financial advice. They use the figures entered and assume monthly repayments, no extra ' +
+    'repayments and an interest rate that stays the same for the whole term. Actual repayments, interest and balances ' +
+    'will depend on the lender, the rate and terms approved, any fees, and individual circumstances, and may change. ' +
+    'All lending is subject to lender criteria and responsible lending checks.';
+  var PDF_DISCLAIMER_REPAY = 'These results are estimates for illustration only. They are not a quote, a pre-approval, ' +
+    'an offer of finance or financial advice. They use the figures entered and assume the interest rate stays the same ' +
+    'for the whole term. The interest rate may be an indicative advertised rate and is subject to change. Actual ' +
+    'repayments and costs will depend on the lender, loan structure, the rate and terms approved, any fees, and ' +
+    'individual circumstances, and may change. All lending is subject to lender criteria and responsible lending ' +
+    'obligations under the CCCFA.';
+  var PDF_LICENCE = 'Kiwi Financial Solutions Limited (FSP1005296) is authorised under the financial advice provider ' +
+    'licence of Link Financial Group 2022 Limited (FSP1004590).';
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve;
+      s.onerror = function () { reject(new Error('load_failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  var pdfLib = null;
+  function loadPdfLib() {
+    if (!pdfLib) {
+      // Loaded on demand so the calculator page does not pay for it on every visit. Versions are pinned.
+      pdfLib = loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js')
+        .then(function () { return loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js'); })
+        .then(function () {
+          if (!w.jspdf || !w.jspdf.jsPDF) throw new Error('jspdf_missing');
+          return w.jspdf.jsPDF;
+        });
+      pdfLib.catch(function () { pdfLib = null; }); // allow a retry after a network failure
+    }
+    return pdfLib;
+  }
+
+  /* Logo for the PDF header. Loaded from the site's own assets and drawn through a canvas so jsPDF gets a data URL.
+     If it cannot load (offline, file:// preview) the PDF falls back to a text-only header. */
+  var logoData = null;
+  function loadLogo() {
+    if (logoData) return logoData;
+    var root = document.documentElement.getAttribute('data-root') || '';
+    logoData = new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          c.getContext('2d').drawImage(img, 0, 0);
+          resolve({ url: c.toDataURL('image/png'), ratio: img.naturalWidth / img.naturalHeight });
+        } catch (e) { resolve(null); }
+      };
+      img.onerror = function () { resolve(null); };
+      img.src = root + 'assets/images/logo@3x.png';
+    });
+    return logoData;
+  }
+
+  /** Click handler shared by every calculator's PDF button. */
+  function wirePdf(btn, errEl, getData, builder, filename) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var data = getData();
+      if (!data || btn.disabled) return;
+      var label = btn.querySelector('span');
+      var original = label.textContent;
+      btn.disabled = true; label.textContent = 'Preparing PDF...';
+      if (errEl) errEl.style.display = 'none';
+      Promise.all([loadPdfLib(), loadLogo()]).then(function (r) {
+        builder(r[0], data, r[1]).save(filename);
+      }).catch(function () {
+        if (errEl) errEl.style.display = 'block';
+      }).then(function () {
+        btn.disabled = false; label.textContent = original;
+      });
+    });
+  }
+
+  /** Branded A4 document: logo header, summary rows, one table, disclaimer, licence line, footer on every page. */
+  function buildPdf(JsPDF, logo, o) {
+    var doc = new JsPDF({ unit: 'pt', format: 'a4' });
+    var W = doc.internal.pageSize.getWidth();
+    var M = 42;
+    var navy = [11, 6, 51], teal = [0, 161, 137], grey = [107, 128, 153];
+    var made = new Date().toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Pacific/Auckland' });
+
+    var BAND = 76;
+    doc.setFillColor(navy[0], navy[1], navy[2]);
+    doc.rect(0, 0, W, BAND, 'F');
+    if (logo) {
+      var lh = 62, lw = lh * logo.ratio;
+      doc.addImage(logo.url, 'PNG', M - 6, (BAND - lh) / 2, lw, lh);
+    } else {
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
+      doc.text('Kiwi Financial Solutions', M, 36);
+    }
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+    doc.text('027 303 0000', W - M, 34, { align: 'right' });
+    doc.text('info@kiwifinancial.co.nz', W - M, 47, { align: 'right' });
+    doc.text('kiwifinancial.co.nz', W - M, 60, { align: 'right' });
+
+    doc.setTextColor(navy[0], navy[1], navy[2]);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+    doc.text(o.title, M, BAND + 32);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(grey[0], grey[1], grey[2]);
+    doc.text('Prepared ' + made + ' using the Kiwi Financial Solutions online calculator. Indicative only.', M, BAND + 48);
+
+    doc.autoTable({
+      startY: BAND + 62, margin: { left: M, right: M }, theme: 'plain',
+      styles: { fontSize: 10, cellPadding: 5, textColor: [28, 43, 58] },
+      columnStyles: { 0: { cellWidth: 190, textColor: grey }, 1: { fontStyle: 'bold' } },
+      body: o.summary
+    });
+
+    doc.autoTable({
+      startY: doc.lastAutoTable.finalY + 16, margin: { left: M, right: M, bottom: 60 },
+      head: [o.head], body: o.body,
+      headStyles: { fillColor: teal, textColor: 255, fontStyle: 'bold' },
+      alternateRowStyles: { fillColor: [244, 248, 251] },
+      styles: { fontSize: 9, cellPadding: 5, halign: 'right' },
+      columnStyles: { 0: { halign: 'left' } }
+    });
+
+    var y = doc.lastAutoTable.finalY + 22;
+    var lines = doc.splitTextToSize('Important: ' + o.disclaimer, W - M * 2);
+    var lic = doc.splitTextToSize(PDF_LICENCE, W - M * 2);
+    var need = (lines.length + lic.length) * 11 + 10;
+    if (y + need > doc.internal.pageSize.getHeight() - 50) { doc.addPage(); y = 50; }
+    doc.setFontSize(8.5); doc.setTextColor(grey[0], grey[1], grey[2]);
+    doc.text(lines, M, y);
+    doc.text(lic, M, y + lines.length * 11 + 8);
+
+    var pages = doc.getNumberOfPages();
+    for (var p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setFontSize(8); doc.setTextColor(grey[0], grey[1], grey[2]);
+      doc.text('Indicative estimate only - not an offer of finance or financial advice.', M, doc.internal.pageSize.getHeight() - 24);
+      doc.text('Page ' + p + ' of ' + pages, W - M, doc.internal.pageSize.getHeight() - 24, { align: 'right' });
+    }
+    return doc;
+  }
+
+  function schedulePdf(JsPDF, d, logo) {
+    var cumI = 0;
+    return buildPdf(JsPDF, logo, {
+      title: 'Loan amortisation schedule (estimate)',
+      summary: [
+        ['Loan amount', money.format(d.amount)],
+        ['Interest rate', d.rate.toFixed(2) + '% p.a. (assumed constant)'],
+        ['Loan term', d.years + ' years, monthly repayments'],
+        ['Estimated monthly repayment', money2.format(d.res.payment)],
+        ['Estimated total interest', money.format(d.res.totalInterest)],
+        ['Estimated total repaid', money.format(d.res.totalRepaid)]
+      ],
+      head: ['Year', 'Principal paid', 'Interest paid', 'Cumulative interest', 'Closing balance'],
+      body: d.res.rows.map(function (r) {
+        cumI += r.interest;
+        return [String(r.year), money.format(r.principal), money.format(r.interest), money.format(cumI), money.format(r.balance)];
+      }),
+      disclaimer: PDF_DISCLAIMER
+    });
+  }
+
+  function repaymentPdf(JsPDF, d, logo) {
+    return buildPdf(JsPDF, logo, {
+      title: 'Home loan repayment estimate',
+      summary: [
+        ['Property price', money.format(d.price)],
+        ['Deposit', money.format(d.deposit)],
+        ['Loan amount', money.format(d.loan)],
+        ['Loan to value ratio (LVR)', d.lvr.toFixed(1) + '%'],
+        ['Interest rate', d.rate.toFixed(2) + '% p.a. (assumed constant)'],
+        ['Loan term', d.years + ' years, ' + FREQ_LABEL[d.freq].replace('per ', '') + ' repayments'],
+        ['Estimated repayment (' + FREQ_LABEL[d.freq] + ')', money2.format(d.res.payment)],
+        ['Number of payments', num.format(d.res.periods)],
+        ['Estimated total interest', money.format(d.res.totalInterest)],
+        ['Estimated total repaid', money.format(d.res.totalRepaid)]
+      ],
+      head: ['Year', 'Principal paid', 'Interest paid', 'Closing balance'],
+      body: d.res.rows.map(function (r) {
+        return [String(r.year), money.format(r.principal), money.format(r.interest), money.format(r.balance)];
+      }),
+      disclaimer: PDF_DISCLAIMER_REPAY
+    });
+  }
   w.KFSCalc = {
     payment: payment,
     schedule: schedule,

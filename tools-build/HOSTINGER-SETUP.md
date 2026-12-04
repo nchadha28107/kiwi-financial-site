@@ -49,6 +49,12 @@ If the feed is down or looks wrong it leaves the current file alone. Set this up
 2. Create a job:
    - Command: `/usr/bin/php /home/<your-hostinger-user>/domains/<your-domain>/public_html/cron/update-rates.php`
      (hPanel shows your exact home path and PHP path on that page.)
+   - Working example for the test site (a subdomain folder inside the main domain's `public_html`):
+     `/usr/bin/php /home/u155246249/domains/kiwifinancial.co.nz/public_html/new/cron/update-rates.php`
+   - The File Manager address bar shows a virtual path (`/<id>/files/public_html/...`). Do not copy it. The real
+     path starts with `/home/<user>/domains/<domain>/public_html/`. A wrong path gives "Could not open input file".
+   - Hostinger shows a cron job's output on its own page. A `>> file.log` redirect stays empty, so do not rely on it.
+   - Do not overwrite `data/rates.json` when re-uploading the site: the cron keeps the live copy current.
    - Schedule: once a day, for example 7:00 (`0 7 * * *`).
 3. Click "Run now" once and open `https://<your-domain>/data/rates.json` to confirm `last_updated` changed.
 

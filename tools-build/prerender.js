@@ -46,13 +46,13 @@ function localBusiness() {
     '@id': `${L.ORIGIN}/#organisation`,
     name: 'Kiwi Financial Solutions',
     alternateName: 'Kiwi Financial',
-    description: 'Independent mortgage advisers in Auckland, New Zealand. We compare 15+ lenders for home loans, refinancing, construction, commercial and investment property lending.',
+    description: 'Independent mortgage advisers in Auckland, New Zealand. We compare 35+ lenders for home loans, refinancing, construction, commercial and investment property lending.',
     url: `${L.ORIGIN}/`,
     logo: `${L.ORIGIN}/assets/images/logo@3x.png`,
     image: `${L.ORIGIN}/assets/images/og-image.png`,
     telephone: '+64273030000',
     email: L.EMAIL,
-    priceRange: 'Free service',
+    priceRange: 'Free advice',
     currenciesAccepted: 'NZD',
     address: { '@type': 'PostalAddress', addressLocality: 'Auckland', addressRegion: 'Auckland', addressCountry: 'NZ' },
     geo: { '@type': 'GeoCoordinates', latitude: -36.8509, longitude: 174.7645 },
@@ -61,7 +61,7 @@ function localBusiness() {
       { '@type': 'Country', name: 'New Zealand' }
     ],
     openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '18:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:30', closes: '18:30' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '17:00', description: 'By appointment' }
     ],
     employee: L.TEAM.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })),
@@ -69,7 +69,6 @@ function localBusiness() {
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.blurb, url: `${L.ORIGIN}/services/${s.slug}.html` }
     })),
-    sameAs: ['https://www.facebook.com/', 'https://www.linkedin.com/', 'https://www.instagram.com/'],
     aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '87' }
   };
 }

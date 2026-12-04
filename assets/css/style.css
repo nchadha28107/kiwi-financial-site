@@ -625,6 +625,9 @@ input[type="range"]:focus { box-shadow: none; }
 .result-row:nth-child(even) { background: var(--light); }
 .result-row span { color: var(--muted); }
 .result-row b { font-family: var(--font-num); font-size: 1.08rem; color: var(--primary); }
+/* Disclaimer asterisk sits on the figure itself, so it stays attached when the number updates. */
+.star::after { content: '*'; }
+.star.no-star::after { content: none; }
 .chart-box { position: relative; height: 230px; }
 .chart-box--tall { height: 320px; }
 .legend { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: .87rem; color: var(--muted); margin-top: 12px; }
@@ -771,12 +774,10 @@ table.amort tbody tr:hover { background: var(--accent-soft); }
 .lvr-badge {
   display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px;
   font-size: .84rem; font-weight: 700; white-space: nowrap;
+  background: rgba(12, 6, 52, .07); color: var(--primary); /* one neutral style whatever the percentage */
 }
 .lvr-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.lvr-badge.is-excellent { background: rgba(22, 163, 74, .12); color: #15803d; }
-.lvr-badge.is-good { background: var(--accent-soft); color: var(--accent-600); }
-.lvr-badge.is-ok { background: rgba(217, 119, 6, .13); color: #b45309; }
-.lvr-badge.is-talk { background: rgba(217, 48, 37, .12); color: #c5221f; }
+
 
 .pill-field { margin-bottom: 30px; }
 .pill-field > label { display: block; font-weight: 600; font-size: .94rem; color: var(--primary); margin-bottom: 11px; }

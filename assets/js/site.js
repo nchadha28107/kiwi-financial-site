@@ -88,7 +88,7 @@
           '<button class="modal__close" id="leadClose" aria-label="Close">&times;</button>' +
           '<span class="eyebrow">' + I.spark + 'No obligation</span>' +
           '<h3 id="croModalTitle">Not sure where to start?</h3>' +
-          '<p>Leave your name and number - an adviser will call you back within one business day. No credit check, no cost.</p>' +
+          '<p>Leave your name and number - an adviser will call you back within one business day. No credit check, no obligation.</p>' +
           '<form id="croForm" novalidate>' +
             '<div class="field" style="margin-bottom:14px"><label for="croName">Your name</label>' +
               '<input class="txt" type="text" id="croName" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>' +
@@ -97,7 +97,7 @@
             '<p class="err" id="croError" role="alert" style="display:none;margin:0 0 12px">We could not send that just now. Please call <a href="' + TEL + '">' + PHONE + '</a> and we will help straight away.</p>' +
             '<button class="btn btn--cta btn--block" type="submit">Request my call back</button>' +
             '<p class="trust-row" style="margin-top:16px;justify-content:center">' +
-              '<span>' + I.check + 'Free service</span><span>' + I.check + '100% independent</span></p>' +
+              '<span>' + I.check + 'Free advice</span><span>' + I.check + '100% independent</span></p>' +
           '</form>' +
           '<div id="croDone" hidden style="text-align:center">' +
             '<div class="success__ring">' + I.check + '</div>' +

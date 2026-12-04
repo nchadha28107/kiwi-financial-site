@@ -44,7 +44,6 @@ const INSTITUTIONS = {
   heartland:   { api: 'Heartland Bank',    products: ['Residential'] },
   icbc:        { api: 'ICBC',              products: ['Standard'] },
   boc:         { api: 'Bank of China',     products: ['Special', 'Standard'] },
-  resimac:     { api: 'Resimac',           products: ['Prime Full Doc'] }
 };
 
 const TERMS = {

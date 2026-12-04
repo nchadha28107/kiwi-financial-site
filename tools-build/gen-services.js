@@ -1,4 +1,4 @@
-/* Generates the six service pages from one template so they stay structurally identical. */
+/* Generates the service pages from one template so they stay structurally identical. */
 const fs = require('fs');
 const path = require('path');
 
@@ -9,7 +9,7 @@ const SERVICES = [
     slug: 'home-loans',
     name: 'Home Loans',
     title: 'Home Loans & First Home Buyers Auckland',
-    metaDesc: 'Independent home loan advice in Auckland. We compare 15+ NZ lenders for first home buyers and movers, including First Home Loans and KiwiSaver withdrawals.',
+    metaDesc: 'Independent home loan advice in Auckland. We compare 35+ NZ lenders for first home buyers and movers, including First Home Loans and KiwiSaver withdrawals.',
     h1: 'Home loans, without the bank sales pitch',
     lede: 'Whether it is your first home or your fifth, we compare the whole market and structure the loan so you pay it off faster.',
     whatTitle: 'What is a home loan and who is it for?',
@@ -34,8 +34,8 @@ const SERVICES = [
     faqs: [
       ['How much deposit do I actually need?', 'For most owner-occupied lending the banks want 20%. There is a limited pool of low-deposit lending at 10%, and the Kainga Ora First Home Loan allows 5% for eligible buyers. We will tell you honestly which of these you qualify for before you waste time house hunting.'],
       ['Can I use my KiwiSaver?', 'Usually yes. After three years of membership you can generally withdraw your KiwiSaver balance less $1,000 and any Australian-sourced funds, provided you have not owned property before and will live in the home. Your scheme provider processes the withdrawal and we help you time it with settlement.'],
-      ['Does using a mortgage adviser cost me anything?', 'No. We are paid a commission by the lender you choose. We disclose exactly what we receive in our disclosure statement, and that commission does not change your interest rate.'],
-      ['My bank already declined me. Is it worth trying?', 'Very often, yes. Every lender has different servicing calculators, credit appetite and policies on things like overtime, bonuses, boarder income and self-employment. A decline from one bank says very little about the other fourteen.'],
+      ['Does using a mortgage adviser cost me anything?', 'In most cases, no. We are generally paid a commission by the lender you choose, and that commission does not change your interest rate. In some situations a fee may apply, for example where a lender does not pay commission or for business lending. Our Disclosure Statement sets out when this can happen, and any fee is discussed and agreed with you before we go ahead.'],
+      ['My bank already declined me. Is it worth trying?', 'Very often, yes. Every lender has different servicing calculators, credit appetite and policies on things like overtime, bonuses, boarder income and self-employment. A decline from one bank says very little about the others.'],
       ['How long does a pre-approval take?', 'With complete documents we can usually have a pre-approval back within two to five working days, sometimes faster. Pre-approvals typically last 60 to 90 days.']
     ]
   },
@@ -43,7 +43,7 @@ const SERVICES = [
     slug: 'refinance',
     name: 'Refinance & Refix',
     title: 'Mortgage Refinance & Refix Auckland',
-    metaDesc: 'Rolling off a fixed rate? We re-shop your whole mortgage across 15+ NZ lenders and negotiate cash contributions. Free, independent advice.',
+    metaDesc: 'Rolling off a fixed rate? We re-shop your whole mortgage across 35+ NZ lenders and negotiate cash contributions. Free, independent advice.',
     h1: 'Stop accepting the rate you are offered',
     lede: 'When your fixed rate rolls off, your bank quotes you a number. We quote you the market &mdash; and negotiate the cash contribution on top.',
     whatTitle: 'What is refinancing and who is it for?',
@@ -179,7 +179,7 @@ const SERVICES = [
     slug: 'investment-property',
     name: 'Investment Property',
     title: 'Investment Property Loans Auckland',
-    metaDesc: 'Investment property lending in Auckland. Structure your portfolio, release equity and compare 15+ NZ lenders with independent mortgage advice.',
+    metaDesc: 'Investment property lending in Auckland. Structure your portfolio, release equity and compare 35+ NZ lenders with independent mortgage advice.',
     h1: 'Build the portfolio properly from loan one',
     lede: 'The right structure at property one is what makes property three possible. We plan the whole runway, not just this deal.',
     whatTitle: 'What is investment lending and who is it for?',
@@ -208,8 +208,89 @@ const SERVICES = [
       ['Should I cross-secure my properties?', 'Generally no. Cross-securing means every property secures every loan, which makes selling one or moving a single loan to a better lender far harder. We set up standalone security wherever the numbers allow.'],
       ['What is the bright-line test?', 'A rule that taxes gains on residential property sold within a set period of purchase. The period has changed several times, so the rule that applies depends on when you bought. Confirm the current position with your accountant before you sell.']
     ]
+  },
+  {
+    // Insurance is not lending, so this page overrides the lending-specific parts of the template.
+    // Product list and fee wording follow the Disclosure Statement (Nature & Scope of Advice; Fees and Expenses).
+    slug: 'insurance',
+    name: 'Health & Risk Insurance',
+    title: 'Life & Health Insurance Advice Auckland',
+    metaDesc: 'Independent advice on life, trauma, income protection, mortgage protection and health insurance in Auckland. Cover that protects your home and family.',
+    h1: 'Protect the home, the income and the people behind it',
+    lede: 'A mortgage is a long commitment. The right cover means a serious illness, injury or death does not have to cost your family their home.',
+    whatTitle: 'What is health and risk insurance and who is it for?',
+    what: [
+      'Personal risk insurance pays out if something happens to you: a serious illness, an injury that stops you working, or death. Health insurance helps cover the cost of private medical treatment, so you can be treated sooner.',
+      'It matters most for people with a mortgage, a family who relies on their income, or a business that relies on them. We look at the cover you already have, including through work and ACC, and recommend cover that fits your situation and budget.'
+    ],
+    benefits: [
+      ['Cover sized to your mortgage', 'We match life and mortgage protection cover to your actual lending, so your family could keep the home if the worst happens.'],
+      ['Income protection explained', 'We show how income protection and ACC fit together, so you know what you would actually receive if you could not work.'],
+      ['Health insurance options', 'We compare private medical cover so you can choose the level of cover and excess that suits you.'],
+      ['Reviewed as life changes', 'A new home, a new baby or a change in income all change what you need. We review your cover when your circumstances change.']
+    ],
+    eligibilityHead: {
+      eyebrow: 'What we cover', title: 'Types of cover we advise on',
+      intro: 'We give advice on the following personal insurance products, from the insurers listed in our Disclosure Statement.',
+      href: '../contact.html', label: 'Talk to us about cover'
+    },
+    eligibility: [
+      'Life insurance',
+      'Trauma insurance',
+      'Total and permanent disability insurance',
+      'Income protection insurance',
+      'Mortgage and household expenses cover',
+      'Health and medical insurance'
+    ],
+    steps: [
+      ['Tell us about your situation', 'A short conversation about your family, income, mortgage and any cover you already have.'],
+      ['We compare insurers', 'We compare cover from the insurers we work with and explain the differences in plain English before you decide.'],
+      ['We help you apply and review', 'We help with the application and health questions, then review your cover when your circumstances change.']
+    ],
+    calc: null,
+    trust: ['Free advice', 'No obligation', '100% independent'],
+    cta: { href: '../contact.html', label: 'Talk to us about insurance' },
+    band: {
+      title: 'Talk to us about insurance',
+      text: 'A first conversation is free, and we will tell you honestly what cover makes sense for you.',
+      button: 'Contact us'
+    },
+    footnote: 'The information on this page is general in nature and is not personalised financial advice. All cover is ' +
+      'subject to each insurer&rsquo;s terms, conditions, exclusions and acceptance of your application. Please read the ' +
+      'policy wording before you decide.',
+    faqs: [
+      ['Do I need insurance if I have a mortgage?', 'It is not usually a condition of the loan, but your mortgage is likely to be your largest debt. Life, trauma and income protection cover can help your family keep the home if you die, become seriously ill or cannot work.'],
+      ['Does ACC not already cover me?', 'ACC covers injuries from accidents, not illness, and its weekly compensation replaces only part of your income, up to a limit. Many people who are unable to work are off because of illness, which ACC does not cover. We look at how private cover can fill that gap.'],
+      ['Will a pre-existing condition affect my cover?', 'It can. An insurer may exclude the condition, increase the premium or decline cover. You must tell the insurer about your full health history when you apply, because leaving something out can lead to a claim being declined. We help you get this right.'],
+      ['How much does insurance cost?', 'Premiums depend on your age, health, smoking status, occupation and the amount of cover. We give you options at different levels so you can choose cover that fits your budget.'],
+      ['Do you charge a fee for insurance advice?', 'Generally, no. We are usually paid a commission by the insurer. A fee may apply if you cancel, amend or change a policy within a set period after it starts. Our Disclosure Statement explains when this can happen.']
+    ]
   }
 ];
+
+/* --------------------------------------------------------------------
+   Optional per-service overrides. Lending pages use the defaults below, so they render exactly as before.
+   -------------------------------------------------------------------- */
+const DEFAULT_TRUST = ['No credit check to enquire', 'Free advice', '100% independent'];
+const DEFAULT_FOOTNOTE = 'All lending is subject to lender criteria, responsible lending obligations under the Credit ' +
+  'Contracts and Consumer Finance Act 2003 (CCCFA), and approval. The information on this page is general in nature ' +
+  'and is not personalised financial advice.';
+const cta = (s) => s.cta || { href: '../apply.html', label: 'Apply for ' + s.name.toLowerCase() };
+const elig = (s) => s.eligibilityHead || {
+  eyebrow: 'Eligibility', title: 'What lenders will want to see',
+  intro: 'Nothing here is a hard rule &mdash; every lender weighs these differently, and part of our job is knowing which ones are flexible on which points.',
+  href: '../apply.html', label: 'Check my eligibility free'
+};
+const steps = (s) => s.steps || [
+  ['Tell us about your needs', 'A short application or a 15-minute conversation. We work out what is actually achievable before you commit to anything.'],
+  ['We compare 35+ lenders', 'We match your situation to the lenders most likely to approve it at the sharpest price, then present you the shortlist.'],
+  ['We manage it to settlement', 'Conditions, valuations, solicitors and lender chase-ups. You get updates; we do the chasing.']
+];
+const band = (s) => s.band || {
+  title: 'Apply for ' + s.name.toLowerCase(),
+  text: 'It costs nothing to ask, and we will tell you honestly whether we can help.',
+  button: 'Apply Now'
+};
 
 /* -------------------------------------------------------------------- */
 const head = (s) => `<!DOCTYPE html>
@@ -227,7 +308,9 @@ const head = (s) => `<!DOCTYPE html>
 <meta property="og:url" content="https://kiwifinancial.co.nz/services/${s.slug}.html">
 <meta property="og:image" content="https://kiwifinancial.co.nz/assets/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png?v=2">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,13 +350,11 @@ const page = (s) => `${head(s)}
           <h1>${s.h1}</h1>
           <p>${s.lede}</p>
           <div class="btn-row" style="margin-top:26px">
-            <a class="btn btn--cta" href="../apply.html">Apply for ${s.name.toLowerCase()}</a>
+            <a class="btn btn--cta" href="${cta(s).href}">${cta(s).label}</a>
             <a class="btn btn--ghost" href="tel:+64273030000">Call 027 303 0000</a>
           </div>
           <p class="trust-row" style="margin-top:22px">
-            <span data-tick>No credit check to enquire</span>
-            <span data-tick>Free service</span>
-            <span data-tick>100% independent</span>
+            ${(s.trust || DEFAULT_TRUST).map(x => `<span data-tick>${x}</span>`).join('\n            ')}
           </p>
         </div>
 
@@ -318,12 +399,11 @@ const page = (s) => `${head(s)}
   <section class="section">
     <div class="wrap split">
       <div data-reveal>
-        <span class="eyebrow">Eligibility</span>
-        <h2>What lenders will want to see</h2>
-        <p style="color:var(--muted)">Nothing here is a hard rule &mdash; every lender weighs these differently, and
-          part of our job is knowing which ones are flexible on which points.</p>
+        <span class="eyebrow">${elig(s).eyebrow}</span>
+        <h2>${elig(s).title}</h2>
+        <p style="color:var(--muted)">${elig(s).intro}</p>
         <div class="btn-row" style="margin-top:24px">
-          <a class="btn btn--cta" href="../apply.html">Check my eligibility free</a>
+          <a class="btn btn--cta" href="${elig(s).href}">${elig(s).label}</a>
         </div>
       </div>
       <div data-reveal="120">
@@ -345,26 +425,26 @@ const page = (s) => `${head(s)}
         <li class="step" data-reveal>
           <div class="step__num"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
           <span class="step__badge">1</span>
-          <h3>Tell us about your needs</h3>
-          <p>A short application or a 15-minute conversation. We work out what is actually achievable before you commit to anything.</p>
+          <h3>${steps(s)[0][0]}</h3>
+          <p>${steps(s)[0][1]}</p>
         </li>
         <li class="step" data-reveal="120">
           <div class="step__num"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
           <span class="step__badge">2</span>
-          <h3>We compare 15+ lenders</h3>
-          <p>We match your situation to the lenders most likely to approve it at the sharpest price, then present you the shortlist.</p>
+          <h3>${steps(s)[1][0]}</h3>
+          <p>${steps(s)[1][1]}</p>
         </li>
         <li class="step" data-reveal="240">
           <div class="step__num"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2 4-4"/><path d="M3 10h4l3-3 4 4 3-3h4"/><path d="M3 10v7a2 2 0 0 0 2 2h3"/></svg></div>
           <span class="step__badge">3</span>
-          <h3>We manage it to settlement</h3>
-          <p>Conditions, valuations, solicitors and lender chase-ups. You get updates; we do the chasing.</p>
+          <h3>${steps(s)[2][0]}</h3>
+          <p>${steps(s)[2][1]}</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- CALCULATOR TEASER -->
+  ${s.calc ? `<!-- CALCULATOR TEASER -->
   <section class="section">
     <div class="wrap">
       <div class="card" data-reveal style="display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:clamp(28px,4vw,44px)">
@@ -376,7 +456,7 @@ const page = (s) => `${head(s)}
         <a class="btn btn--accent" href="../tools/${s.calc.slug}.html">Open calculator</a>
       </div>
     </div>
-  </section>
+  </section>` : ''}
 
   <!-- FAQ -->
   <section class="section section--light">
@@ -393,18 +473,16 @@ const page = (s) => `${head(s)}
           <div class="acc-panel" id="faq${i}"><div class="acc-panel__inner">${a}</div></div>
         </div>`).join('\n        ')}
       </div>
-      <p class="disclaimer" style="margin-top:26px">All lending is subject to lender criteria, responsible lending
-        obligations under the Credit Contracts and Consumer Finance Act 2003 (CCCFA), and approval. The information on
-        this page is general in nature and is not personalised financial advice.</p>
+      <p class="disclaimer" style="margin-top:26px">${s.footnote || DEFAULT_FOOTNOTE}</p>
     </div>
   </section>
 
   <section class="section cta-band">
     <div class="wrap">
-      <h2>Apply for ${s.name.toLowerCase()}</h2>
-      <p>It costs nothing to ask, and we will tell you honestly whether we can help.</p>
+      <h2>${band(s).title}</h2>
+      <p>${band(s).text}</p>
       <div class="btn-row">
-        <a class="btn btn--cta" href="../apply.html">Apply Now</a>
+        <a class="btn btn--cta" href="${cta(s).href}">${band(s).button}</a>
         <a class="btn btn--ghost" href="tel:+64273030000">Call 027 303 0000</a>
       </div>
     </div>

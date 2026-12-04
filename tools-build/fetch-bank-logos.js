@@ -39,7 +39,6 @@ const REMOTE = {
   tsb: 'https://www.tsb.co.nz/themes/TSB/logo.svg',
   cooperative: 'https://www.co-operativebank.co.nz/assets/logo-DJhg3BnK.svg',
   heartland: 'https://www.heartland.co.nz/images/heartland-bank-logo-white.svg',
-  resimac: 'https://cdn.prod.website-files.com/690ee64fa9ecaee51c2f25ac/6907fbb66ea665d3cba936e5_Logo.svg',
   westpac: 'https://www.westpac.co.nz/_resources/themes/app/dist/images/westpac-logo.png',
   icbc: 'https://v.icbc.com.cn/userfiles/Resources/ICBC/haiwai/Newzealand/photo/201609/logo_ICBCNewzealand.jpg',
   boc: 'https://www.bankofchina.com/images/boc2013_ovs_ft_logo.png'
@@ -57,10 +56,9 @@ const META = {
   heartland:   { name: 'Heartland Bank',        colour: '#0A2642' },
   icbc:        { name: 'ICBC New Zealand',      colour: '#C8102E' },
   boc:         { name: 'Bank of China NZ',      colour: '#A3122B' },
-  resimac:     { name: 'Resimac',               colour: '#1A3C5E' }
 };
 
-const ORDER = ['anz', 'asb', 'bnz', 'westpac', 'kiwibank', 'tsb', 'sbs', 'cooperative', 'heartland', 'icbc', 'boc', 'resimac'];
+const ORDER = ['anz', 'asb', 'bnz', 'westpac', 'kiwibank', 'tsb', 'sbs', 'cooperative', 'heartland', 'icbc', 'boc'];
 
 async function download(slug, url) {
   const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'image/svg+xml,image/*,*/*' } });

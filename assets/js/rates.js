@@ -37,7 +37,12 @@
       lastUpdated: new Date(json.last_updated),
       ageDays: Math.floor(age),
       stale: json.stale != null ? json.stale : age > 7,
-      rows: rows.map(function (r) {
+      // Lenders flagged recommend:false in data/lenders.json (TSB, Heartland, ICBC, Bank of China) are on
+      // our panel but never shown in rate comparisons, rankings or "best rate" suggestions. Filtering here,
+      // once, covers the ticker, rates table, best-value table, calculator rate picker and hero panel.
+      rows: rows.filter(function (r) {
+        return !lenderIndex[r.slug] || lenderIndex[r.slug].recommend !== false;
+      }).map(function (r) {
         var meta = lenderIndex[r.slug] || {};
         return {
           bank: r.bank, slug: r.slug,
@@ -113,6 +118,11 @@
 
   /* Lenders eligible for the home-page Live lender comparison (top three). SBS is deliberately excluded. */
   var HERO_LENDERS = ['anz', 'asb', 'bnz', 'kiwibank', 'westpac'];
+
+  /* Standard wording for any table of advertised rates. */
+  var RATES_NOTE = 'Rates shown are indicative advertised rates published by each lender and are subject to change ' +
+    'without notice. They are not an offer of finance. The rate, fees and terms you are offered will depend on the ' +
+    'lender\u2019s criteria and your circumstances.';
 
   var best = marketLow;
   w.KFSRates = {
@@ -229,7 +239,8 @@
         'your equity band or loan structure, which routinely change which lender is actually cheapest.</p>' +
         '<p class="rates-legend"><span class="rates-legend__key">&mdash;</span>' +
         'That lender does not advertise a rate for this term on the product shown. It is not a high rate, ' +
-        'it is no rate &mdash; Heartland, for example, publishes floating only.</p>';
+        'it is no rate.</p>' +
+        '<p class="rates-legend"><span class="rates-legend__key">*</span>' + RATES_NOTE + '</p>';
     });
   }
 
@@ -268,7 +279,7 @@
           '<caption class="sr-only">Lenders ranked by total cost over the fixed period after cash contribution</caption>' +
           '<thead><tr><th scope="col">#</th><th scope="col">Lender</th><th scope="col">Rate</th>' +
           '<th scope="col">Interest over ' + termEl.options[termEl.selectedIndex].text.toLowerCase() + '</th>' +
-          '<th scope="col">Cash back</th><th scope="col">Net cost</th></tr></thead><tbody>' +
+          '<th scope="col">Cash back</th><th scope="col">Net cost*</th></tr></thead><tbody>' +
           ranked.slice(0, 6).map(function (x, i) {
             return '<tr' + (i === 0 ? ' class="is-winner"' : '') + '><td>' + (i + 1) + '</td>' +
               '<td class="rates-table__bank">' + logoTile(x.row, 'rates-table__logo') + '<span>' + x.row.bank + '</span></td>' +
@@ -282,7 +293,10 @@
               '</b> despite a higher rate, because of the cash contribution. This is exactly why the lowest ' +
               'advertised rate is not always the best deal.</p>'
             : '<p class="disclaimer" style="margin-top:16px">On a ' + money(loan) + ' loan the lowest advertised ' +
-              'rate also happens to be the cheapest overall for this term.</p>');
+              'rate also happens to be the cheapest overall for this term.</p>') +
+          '<p class="disclaimer" style="margin-top:10px">*Interest, cash back and net cost are estimates for ' +
+          'illustration only, using a simple interest-only approximation over the fixed term. They are not a quote ' +
+          'or an offer of finance. ' + RATES_NOTE + '</p>';
       }
 
       loanEl.addEventListener('input', render);
@@ -367,7 +381,7 @@
       var label = document.getElementById('heroSaveLabel');
       var out = document.getElementById('heroSpread');
       if (out && saving > 0) {
-        if (label) label.textContent = 'Gap between best and worst on a $750,000 loan';
+        if (label) label.textContent = 'Indicative yearly gap between best and worst on a $750,000 loan';
         out.innerHTML = '$' + saving.toLocaleString('en-NZ') + '<span> / year</span>';
       } else if (out) {
         out.innerHTML = '';

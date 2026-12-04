@@ -30,6 +30,7 @@ const I = {
   truck: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V6a1 1 0 0 1 1-1h11v11H3z"/><path d="M15 9h4l2 3v4h-6z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
   brief: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
   chart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>',
+  shield: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
   table: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>',
   fb: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>',
   li: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95C21.3 8.75 22 11.1 22 14.2V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4z"/></svg>',
@@ -42,7 +43,8 @@ const SERVICES = [
   { slug: 'construction-loans', name: 'Construction & Development', icon: 'build', blurb: 'Progressive drawdown lending for new builds and projects.' },
   { slug: 'asset-finance', name: 'Asset Finance', icon: 'truck', blurb: 'Vehicles, plant and equipment funded fast.' },
   { slug: 'commercial-loans', name: 'Commercial & Business', icon: 'brief', blurb: 'Working capital, premises and business acquisition lending.' },
-  { slug: 'investment-property', name: 'Investment Property', icon: 'chart', blurb: 'Build your portfolio with the right lender and structure.' }
+  { slug: 'investment-property', name: 'Investment Property', icon: 'chart', blurb: 'Build your portfolio with the right lender and structure.' },
+  { slug: 'insurance', name: 'Health & Risk Insurance', icon: 'shield', blurb: 'Life, health, income and mortgage protection cover.' }
 ];
 
 const TOOLS = [
@@ -62,9 +64,10 @@ const TEAM = [
     slug: 'pankaj', name: 'Pankaj Chhabra', initials: 'PC',
     role: 'Director and Principal Adviser',
     phone: '+64 27 303 0000', tel: '+64273030000',
-    short: 'Close to 10 years in lending \u2014 including one of the big four banks \u2014 now giving genuinely independent advice.',
-    bio: 'After spending close to 10 years in the lending industry gaining experience in consumer and commercial loans along with working for one of the big 4 banks, Pankaj decided to go on his own to provide independent financial advice to clients. His passion for property and construction/development and the deep knowledge of lending industry, make him stand out from the competition as he can provide insights and find solutions for complex cases to get the best results for his clients. He believes that \u201CEveryone deserves a home\u201D and genuinely loves helping his clients, understandably his client reviews/testimonials are self-explanatory.',
-    tags: ['Residential lending', 'Construction & development', 'Commercial', 'Complex cases']
+    short: '13+ years in lending \u2014 including one of the big four banks \u2014 now giving genuinely independent advice.',
+    bio: 'After spending over 13 years in the lending industry gaining experience in consumer and commercial loans along with working for one of the big 4 banks, Pankaj decided to go on his own to provide independent financial advice to clients. His passion for property and construction/development and the deep knowledge of lending industry, make him stand out from the competition as he can provide insights and find solutions for complex cases to get the best results for his clients. He believes that \u201CEveryone deserves a home\u201D and genuinely loves helping his clients, understandably his client reviews/testimonials are self-explanatory.',
+    // First three are shared with every adviser; then Pankaj-only, then the shared product chips.
+    tags: ['Residential lending', 'Construction & Development', 'Commercial', 'Complex cases', 'Asset finance', 'Health & risk insurance']
   },
   {
     slug: 'rishabh', name: 'Rishabh Rastogi', initials: 'RR',
@@ -72,7 +75,7 @@ const TEAM = [
     phone: '+64 210 819 2991', tel: '+642108192991',
     short: 'Over 11 years in sales and customer service, focused on making the lending journey feel effortless.',
     bio: 'With over 11 years of experience in Sales and Customer Services, Rishabh is skilled in identifying customer needs and building client relationships to ease their overall journey. Coming from a Payments background, he understands the importance of hand-holding process to support clients and achieve desired results. He believes Sales and Service goes hand in hand and communication is the Key, but customer satisfaction is paramount.',
-    tags: ['Client care', 'Applications', 'Settlement support']
+    tags: ['Residential lending', 'Construction & Development', 'Commercial']
   }
 ];
 
@@ -80,7 +83,8 @@ const WHY_POINTS = [
   ['We are not owned by a bank', 'No lending targets, no in-house product to push. We recommend what fits you.'],
   ['One application, every lender', 'We do the shopping around so your credit file is not hit repeatedly.'],
   ['Jargon-free, in plain English', 'You will always understand what you are signing and why.'],
-  ['You pay us nothing', 'We are paid by the lender you choose, and we disclose exactly how.']
+  // Wording follows the Disclosure Statement: fees are the exception and are agreed in advance.
+  ['Usually no fee to you', 'We are generally paid by the lender you choose. If a fee applies to your situation, we discuss and agree it with you before we go ahead.']
 ];
 
 const INDEPENDENCE_POINTS = [
@@ -169,7 +173,7 @@ function footer(R) {
       '<div class="wrap">' +
         '<div class="footer__grid">' +
           `<div class="footer__brand">${logo(R, 160)}` +
-            '<p>Independent mortgage advisers in Auckland. We compare 15+ lenders so you get the right loan - not just the one your bank sells.</p>' +
+            '<p>Independent mortgage advisers in Auckland. We compare 35+ lenders so you get the right loan - not just the one your bank sells.</p>' +
           '</div>' +
           `<div><h5>Services</h5>${SERVICES.map((s) => `<a href="${R}services/${s.slug}.html">${s.name}</a>`).join('')}</div>` +
           `<div><h5>Tools</h5>${TOOLS.map((s) => `<a href="${R}tools/${s.slug}.html">${s.name}</a>`).join('')}` +
@@ -179,7 +183,7 @@ function footer(R) {
             `<li>${I.phone}<a href="${TEL}" style="padding:0">${PHONE}</a></li>` +
             `<li>${I.mail}<a href="mailto:${EMAIL}" style="padding:0">${EMAIL}</a></li>` +
             `<li>${I.pin}<span>Auckland, New Zealand</span></li>` +
-            `<li>${I.clock}<span>Mon-Fri 8:30am-6pm<br>Sat by appointment</span></li>` +
+            `<li>${I.clock}<span>Mon-Fri 9:30am-6:30pm<br>Sat by appointment</span></li>` +
           '</ul></div>' +
         '</div>' +
 
@@ -251,7 +255,8 @@ function tickList(points) {
 }
 
 function lenderMarquee(R) {
-  const items = lenders().map((l) =>
+  // Only lenders we actively recommend. Lenders flagged recommend:false stay in the footer list only.
+  const items = lenders().filter((l) => l.recommend !== false).map((l) =>
     `<div class="lender"><img src="${R}${l.logo}" width="120" height="48" loading="lazy"` +
     `${l.invert ? ' class="is-inverted"' : ''} alt="${l.name} \u2014 NZ home loan rates"></div>`).join('');
   return items + items; // duplicated so the -50% marquee keyframe loops seamlessly

@@ -101,7 +101,7 @@ const PAGES = [
       ${para('<b>11. Are you required to provide personal information to us?</b><br>You are not required to provide any personal information to us but if you choose not to it might affect our ability to provide services to you and your ability to obtain finance, insurance and other Products from Product Providers.<br>In most circumstances it will be necessary for us to identify you in order to successfully do business with you. However, where it is lawful and practicable to do so, we will offer you the opportunity of doing business with us without providing us with personal information, for example, if you make general inquiries about interest rates or current promotional offers.')}
       ${para('<b>12. Access and correction to your personal information</b><br>You may access and request correction of any of the personal information that we hold about you at any time by contacting us. We may charge a fee for our reasonable costs of retrieving and supplying the information to you.')}
       ${para('<b>13. Privacy and your personal information</b><br>We collect the personal information we need to provide you with financial advice and to meet our legal obligations. Most of this information is provided directly by you.<br>In some cases, we may also collect personal information about you from third parties, such as product providers, public records, or other advisers involved in your financial affairs.<br>When this happens, the Privacy Act 2020 requires us to take reasonable steps to inform you, as soon as reasonably practicable, about what information has been collected, why we need it, how it will be used, and who it may be shared with.<br>We only collect information that is necessary for providing advice or meeting our regulatory requirements.<br>You can request access or correct your personal information at any time by contacting us.<br>For further information about how personal information is handled and the types of third parties involved, please refer to the <a href="https://lfg.co.nz/privacy-statement/" rel="noopener noreferrer" target="_blank">Link Financial Groups Privacy Statement.</a>')}
-      ${para('<b>14. Further information</b><br>If you have any questions on our Privacy Policy or your personal information please contact us. This Privacy Policy was last updated on <b>30 April 2026.</b>')}`
+      ${para('<b>14. Further information</b><br>If you have any questions on our Privacy Policy or your personal information please contact us. This Privacy Policy was last updated on <b>7 December 2026.</b>')}`
   },
 
   {
@@ -118,13 +118,13 @@ const PAGES = [
       <h2 ${H}>NATURE &amp; SCOPE OF ADVICE</h2>
       ${para('Our advisers provide advice about:')}
       <ul ${J}>
-        <li>Personal insurance (risk), including health insurance.</li>
-        <li>Business Risk Insurance (Key Person, Shareholder Protection benefits, Business Overheads/Expenses)</li>
-        <li>ACC advice.</li>
         <li>Mortgages and personal lending.</li>
         <li>Determining how much you can afford to borrow Selecting an appropriate lender and mortgage structure.</li>
         <li>How to structure your repayments to pay off your mortgage sooner.</li>
         <li>Structuring and refixing your current lending.</li>
+        <li>Personal insurance (risk), including health insurance.</li>
+        <li>Business Risk Insurance (Key Person, Shareholder Protection benefits, Business Overheads/Expenses)</li>
+        <li>ACC advice.</li>
       </ul>
       ${para('We provide advice in relation to the following lending products:')}
       <ul ${J}>
@@ -192,7 +192,7 @@ const PAGES = [
       ${para('From time to time, product providers may also reward us for the overall business we provide to them. They may give us tickets to sports events, hampers, or other incentives.')}
       ${para('To ensure that our financial advisers prioritise the client\u2019s interests above their own, we follow an advice process that ensures our personalised recommendations are made on the basis of the client\u2019s goals and circumstances, as advised to us.')}
       ${para('Our financial advisers complete regular training, including how to manage conflicts of interest. Each adviser has a regular compliance review of their advice process.')}
-      ${para('Pankaj is a director and shareholder in the following residential development companies:')}
+      ${para('Pankaj is a director and shareholder in the following residential property development companies:')}
       <ul ${J}>
         <li>Namata Road Investments Limited</li>
         <li>Hills Road Investment Limited</li>
@@ -241,7 +241,9 @@ const page = (p) => `<!DOCTYPE html>
 <meta property="og:title" content="${p.title} | Kiwi Financial Solutions">
 <meta property="og:description" content="${p.desc}">
 <meta property="og:image" content="https://kiwifinancial.co.nz/assets/images/og-image.png">
-<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png?v=2">
+<link rel="icon" href="../favicon.ico?v=2" sizes="any">
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

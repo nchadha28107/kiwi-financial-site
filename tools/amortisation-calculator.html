@@ -121,13 +121,6 @@
             </div>
             <p class="field-note">Paying more than the minimum clears your loan sooner. Check your lender allows extra repayments, especially on fixed rates.</p>
           </div>
-          <p class="nudge" id="amExSummary" hidden></p>
-          <div class="result-rows" id="amExImpact" hidden>
-            <div class="result-row"><span>Loan paid off in</span><b id="amExNewTerm">-</b></div>
-            <div class="result-row"><span>Time saved</span><b id="amExTimeSaved">-</b></div>
-            <div class="result-row"><span>Interest saved</span><b id="amExInterestSaved" style="color:var(--accent-600)">-</b></div>
-            <div class="result-row"><span>Without extra repayments</span><b id="amExOrigTerm">-</b></div>
-          </div>
           <div class="result-rows">
             <div class="result-row"><span id="amPayLabel">Estimated monthly repayment</span><b class="star" id="amPayment">$0</b></div>
             <div class="result-row" id="amMinRow" hidden><span>Minimum + extra</span><b id="amMinPayment">-</b></div>
@@ -144,6 +137,7 @@
           <div class="chart-box chart-box--tall"><canvas id="amChart" role="img" aria-label="Line chart showing loan balance declining over the term"></canvas></div>
           <p class="disclaimer">Notice how slowly the balance moves in the early years &mdash; that is amortisation.
             Extra repayments made early have the biggest impact.</p>
+          <div class="extra-win" id="amExSummary" hidden></div>
         </div>
 
         <div style="grid-column:1/-1">

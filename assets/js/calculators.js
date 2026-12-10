@@ -77,22 +77,36 @@
     return s.join(' ');
   }
 
-  /** Highlighted one-line result shown above the detail rows when extra repayments are entered. */
+  /**
+   * Highlighted result shown on every calculator that takes an extra repayment: how much sooner the loan clears,
+   * the new term against the original, how many fewer payments, and the interest saved.
+   */
   function showExtraSummary(el, impact) {
     if (!el) return;
     el.hidden = !impact;
     if (!impact) return;
-    var sooner = impact.timeSaved === '0 mths' ? '' : 'Pay off your loan <b>' + impact.timeSaved + ' sooner</b> and ';
-    el.innerHTML = '<span>' + (sooner ? sooner + 'save ' : 'You could save ') + '<b>' + money.format(impact.interestSaved) + '</b> in interest.</span>';
+    var sooner = impact.paymentsSaved > 0;
+    el.innerHTML =
+      '<div class="extra-win__head">' + (sooner
+        ? 'Pay off your loan <b>' + impact.timeSaved + ' sooner</b>'
+        : 'Interest saved with your extra repayment') + '</div>' +
+      '<div class="extra-win__grid">' +
+        '<div><small>Loan term</small><b>' + impact.newTerm + '</b><span>instead of ' + impact.originalTerm + '</span></div>' +
+        '<div><small>Number of payments</small><b>' + num.format(impact.newPeriods) + '</b><span>instead of ' +
+          num.format(impact.originalPeriods) + (sooner ? ' (' + num.format(impact.paymentsSaved) + ' fewer)' : '') + '</span></div>' +
+        '<div><small>Interest saved</small><b>' + money.format(impact.interestSaved) + '</b><span>over the life of the loan</span></div>' +
+      '</div>';
   }
-
   /** What the extra repayments achieve versus the same loan with none. */
   function extraImpact(base, withExtra, periodsPerYear) {
     return {
       interestSaved: Math.max(0, base.totalInterest - withExtra.totalInterest),
       timeSaved: duration(Math.max(0, base.periods - withExtra.periods), periodsPerYear),
       newTerm: duration(withExtra.periods, periodsPerYear),
-      originalTerm: duration(base.periods, periodsPerYear)
+      originalTerm: duration(base.periods, periodsPerYear),
+      originalPeriods: base.periods,
+      newPeriods: withExtra.periods,
+      paymentsSaved: Math.max(0, base.periods - withExtra.periods)
     };
   }
   /* ------------------------------------------------------------- UI helpers */
@@ -280,7 +294,7 @@
       var pp = FREQ[freq];
 
       var exFreq = radioValue('exFreq', box) || 'monthly';
-      var extra = parseNum(exR.value);
+      var extra = exR ? parseNum(exR.value) : 0; // the home-page calculator has no extra-repayment field
       var base = schedule(loan, rate, years, pp);
       var res = extra > 0 ? schedule(loan, rate, years, pp, extraPerYear(extra, exFreq)) : base;
       var impact = extra > 0 ? extraImpact(base, res, pp) : null;
@@ -493,7 +507,7 @@
       var rate = parseNum(rateR.value);
       var years = parseNum(termR.value);
       var exFreq = radioValue('amExFreq', box) || 'monthly';
-      var extra = parseNum(exR.value);
+      var extra = exR ? parseNum(exR.value) : 0; // the home-page calculator has no extra-repayment field
       var base = schedule(amount, rate, years, 12);
       var res = extra > 0 ? schedule(amount, rate, years, 12, extraPerYear(extra, exFreq)) : base;
       var impact = extra > 0 ? extraImpact(base, res, 12) : null;

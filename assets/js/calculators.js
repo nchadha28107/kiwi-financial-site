@@ -28,22 +28,29 @@
     return principal * (r * f) / (f - 1);
   }
 
-  /** Per-period schedule aggregated into years. */
-  function schedule(principal, annualRatePct, years, periodsPerYear) {
+  /**
+   * Per-period schedule aggregated into years.
+   * extraAnnual is an optional total extra paid per year, spread evenly over the periods. When it is above zero the
+   * loan clears early, so the loop stops at payoff and `periods` is the number of payments actually made.
+   */
+  function schedule(principal, annualRatePct, years, periodsPerYear, extraAnnual) {
     var n = Math.round(years * periodsPerYear);
     var r = (annualRatePct / 100) / periodsPerYear;
     var pay = payment(principal, annualRatePct, years, periodsPerYear);
-    var bal = principal, totalInterest = 0, rows = [], yInt = 0, yPrin = 0;
+    var extraPer = Math.max(0, extraAnnual || 0) / periodsPerYear;
+    var bal = principal, totalInterest = 0, rows = [], yInt = 0, yPrin = 0, made = 0;
 
     for (var i = 1; i <= n; i++) {
       var interest = bal * r;
-      var princ = Math.min(pay - interest, bal);
+      var princ = Math.min(pay + extraPer - interest, bal);
       bal = Math.max(0, bal - princ);
       totalInterest += interest;
       yInt += interest;
       yPrin += princ;
+      made = i;
+      var paidOff = extraPer > 0 && bal < 0.005;
 
-      if (i % periodsPerYear === 0 || i === n) {
+      if (i % periodsPerYear === 0 || i === n || paidOff) {
         rows.push({
           year: Math.ceil(i / periodsPerYear),
           interest: yInt,
@@ -52,10 +59,42 @@
         });
         yInt = 0; yPrin = 0;
       }
+      if (paidOff) break;
     }
-    return { payment: pay, periods: n, totalInterest: totalInterest, totalRepaid: principal + totalInterest, rows: rows };
+    return { payment: pay, periods: made, scheduledPeriods: n, totalInterest: totalInterest, totalRepaid: principal + totalInterest, rows: rows };
   }
 
+  /** Converts an extra amount and its own frequency (weekly, fortnightly or monthly) into a yearly total. */
+  function extraPerYear(amount, freq) { return Math.max(0, amount) * (FREQ[freq] || 12); }
+
+  /** "27 yrs 4 mths" from a number of periods. */
+  function duration(periods, periodsPerYear) {
+    var m = Math.round(periods / periodsPerYear * 12);
+    var y = Math.floor(m / 12), mo = m % 12;
+    var s = [];
+    if (y) s.push(y + (y === 1 ? ' yr' : ' yrs'));
+    if (mo || !y) s.push(mo + (mo === 1 ? ' mth' : ' mths'));
+    return s.join(' ');
+  }
+
+  /** Highlighted one-line result shown above the detail rows when extra repayments are entered. */
+  function showExtraSummary(el, impact) {
+    if (!el) return;
+    el.hidden = !impact;
+    if (!impact) return;
+    var sooner = impact.timeSaved === '0 mths' ? '' : 'Pay off your loan <b>' + impact.timeSaved + ' sooner</b> and ';
+    el.innerHTML = '<span>' + (sooner ? sooner + 'save ' : 'You could save ') + '<b>' + money.format(impact.interestSaved) + '</b> in interest.</span>';
+  }
+
+  /** What the extra repayments achieve versus the same loan with none. */
+  function extraImpact(base, withExtra, periodsPerYear) {
+    return {
+      interestSaved: Math.max(0, base.totalInterest - withExtra.totalInterest),
+      timeSaved: duration(Math.max(0, base.periods - withExtra.periods), periodsPerYear),
+      newTerm: duration(withExtra.periods, periodsPerYear),
+      originalTerm: duration(base.periods, periodsPerYear)
+    };
+  }
   /* ------------------------------------------------------------- UI helpers */
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return [].slice.call((ctx || document).querySelectorAll(sel)); }
@@ -128,11 +167,16 @@
     return canvas._chart;
   }
 
-  function lineChart(canvas, labels, balances) {
+  function lineChart(canvas, labels, balances, withExtra) {
     if (!canvas || !chartReady()) return null;
     if (canvas._chart) {
+      var ds = canvas._chart.data.datasets;
       canvas._chart.data.labels = labels;
-      canvas._chart.data.datasets[0].data = balances;
+      ds[0].data = balances;
+      ds[0].label = withExtra ? 'Standard repayments' : 'Loan balance';
+      ds[1].data = withExtra || [];
+      ds[1].hidden = !withExtra;
+      canvas._chart.options.plugins.legend.display = !!withExtra;
       canvas._chart.update('none');
       return canvas._chart;
     }
@@ -149,15 +193,19 @@
           label: 'Loan balance', data: balances,
           borderColor: CHART_COLORS.accent, backgroundColor: grad,
           borderWidth: 3, fill: true, tension: .35, pointRadius: 0, pointHoverRadius: 5
+        }, {
+          label: 'With extra repayments', data: withExtra || [], hidden: !withExtra,
+          borderColor: CHART_COLORS.interest, backgroundColor: 'transparent', borderDash: [6, 5],
+          borderWidth: 3, fill: false, tension: .35, pointRadius: 0, pointHoverRadius: 5
         }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { intersect: false, mode: 'index' },
         plugins: {
-          legend: { display: false },
+          legend: { display: !!withExtra, position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, usePointStyle: true, pointStyle: 'circle', color: '#6B8099', font: { family: 'Inter' } } },
           tooltip: {
-            callbacks: { label: function (c) { return 'Balance: ' + money.format(c.parsed.y); } },
+            callbacks: { label: function (c) { return c.dataset.label + ': ' + money.format(c.parsed.y); } },
             backgroundColor: '#0C0634', padding: 12, cornerRadius: 10
           }
         },
@@ -212,6 +260,7 @@
     var depR = $('#depositRange', box), depT = $('#depositText', box);
     var rateR = $('#rateRange', box), rateT = $('#rateText', box);
     var termR = $('#termRange', box), termT = $('#termText', box);
+    var exR = $('#exRange', box), exT = $('#exText', box);
     var tableBody = $('#amortBody', box);
     var tableToggle = $('#amortToggle', box);
     var tableWrap = $('#amortWrap', box);
@@ -230,17 +279,43 @@
       var freq = radioValue('freq', box) || 'fortnightly';
       var pp = FREQ[freq];
 
-      var res = schedule(loan, rate, years, pp);
-      last = { price: price, deposit: deposit, loan: loan, lvr: lvr, rate: rate, years: years, freq: freq, res: res };
+      var exFreq = radioValue('exFreq', box) || 'monthly';
+      var extra = parseNum(exR.value);
+      var base = schedule(loan, rate, years, pp);
+      var res = extra > 0 ? schedule(loan, rate, years, pp, extraPerYear(extra, exFreq)) : base;
+      var impact = extra > 0 ? extraImpact(base, res, pp) : null;
+      // extra converted to the main repayment frequency, so the headline can show one combined figure
+      var extraPer = extra > 0 ? extraPerYear(extra, exFreq) / pp : 0;
+      var combined = res.payment + extraPer;
+      last = { price: price, deposit: deposit, loan: loan, lvr: lvr, rate: rate, years: years, freq: freq, res: res,
+               extra: extra, exFreq: exFreq, impact: impact, extraPer: extraPer, combined: combined };
 
-      setText('#outPayment', money2.format(res.payment), box);
+      setText('#outPayment', money2.format(combined), box);
       setText('#outFreq', FREQ_LABEL[freq], box);
+      setText('#outHeroLabel', extra > 0 ? 'Your repayment including extra' : 'Your estimated repayment', box);
+      var brk = $('#outBreakdown', box);
+      if (brk) {
+        brk.hidden = !(extra > 0);
+        brk.textContent = money2.format(res.payment) + ' minimum + ' + money2.format(extraPer) + ' extra';
+      }
       setText('#outLoan', money.format(loan), box);
       setText('#outLvr', lvr.toFixed(1) + '%', box);
       setText('#outInterest', money.format(res.totalInterest), box);
       setText('#outTotal', money.format(res.totalRepaid), box);
       setText('#outPeriods', num.format(res.periods) + ' payments', box);
       setText('#depositPct', (price > 0 ? (deposit / price * 100).toFixed(1) : '0') + '% deposit', box);
+
+      var exBox = $('#exImpact', box);
+      if (exBox) {
+        exBox.hidden = !impact;
+        if (impact) {
+          setText('#exNewTerm', impact.newTerm, exBox);
+          setText('#exTimeSaved', impact.timeSaved, exBox);
+          setText('#exInterestSaved', money.format(impact.interestSaved), exBox);
+          setText('#exOrigTerm', impact.originalTerm, exBox);
+        }
+      }
+      showExtraSummary($('#exSummary', box), impact);
 
       var lvrNote = $('#lvrNote', box);
       if (lvrNote) {
@@ -266,7 +341,17 @@
     link(depR, depT, render);
     link(rateR, rateT, render, function (v) { return v.toFixed(2); });
     link(termR, termT, render, function (v) { return String(Math.round(v)); });
-    $$('input[name="freq"]', box).forEach(function (el) { el.addEventListener('change', render); });
+    link(exR, exT, render);
+    $$('input[name="exFreq"]', box).forEach(function (el) { el.addEventListener('change', render); });
+    // The extra amount follows the main repayment frequency until the user picks a frequency for it themselves.
+    var exTouched = false;
+    $$('input[name="exFreq"]', box).forEach(function (el) { el.addEventListener('change', function () { exTouched = true; }); });
+    $$('input[name="freq"]', box).forEach(function (el) {
+      el.addEventListener('change', function () {
+        if (!exTouched) { var m = $('input[name="exFreq"][value="' + el.value + '"]', box); if (m) m.checked = true; }
+        render();
+      });
+    });
 
     if (tableToggle && tableWrap) {
       tableToggle.addEventListener('click', function () {
@@ -399,6 +484,7 @@
     var amtR = $('#amAmountRange', box), amtT = $('#amAmountText', box);
     var rateR = $('#amRateRange', box), rateT = $('#amRateText', box);
     var termR = $('#amTermRange', box), termT = $('#amTermText', box);
+    var exR = $('#amExRange', box), exT = $('#amExText', box);
     var body = $('#amBody', box);
     var last = null; // latest inputs + results, used by the PDF export
 
@@ -406,10 +492,22 @@
       var amount = parseNum(amtR.value);
       var rate = parseNum(rateR.value);
       var years = parseNum(termR.value);
-      var res = schedule(amount, rate, years, 12);
-      last = { amount: amount, rate: rate, years: years, res: res };
+      var exFreq = radioValue('amExFreq', box) || 'monthly';
+      var extra = parseNum(exR.value);
+      var base = schedule(amount, rate, years, 12);
+      var res = extra > 0 ? schedule(amount, rate, years, 12, extraPerYear(extra, exFreq)) : base;
+      var impact = extra > 0 ? extraImpact(base, res, 12) : null;
+      var extraPer = extra > 0 ? extraPerYear(extra, exFreq) / 12 : 0;
+      last = { amount: amount, rate: rate, years: years, res: res, extra: extra, exFreq: exFreq, impact: impact,
+               extraPer: extraPer, combined: res.payment + extraPer };
 
-      setText('#amPayment', money2.format(res.payment), box);
+      setText('#amPayment', money2.format(res.payment + extraPer), box);
+      setText('#amPayLabel', extra > 0 ? 'Monthly repayment including extra' : 'Estimated monthly repayment', box);
+      var minRow = $('#amMinRow', box);
+      if (minRow) {
+        minRow.hidden = !(extra > 0);
+        setText('#amMinPayment', money2.format(res.payment) + ' + ' + money2.format(extraPer), minRow);
+      }
       setText('#amInterest', money.format(res.totalInterest), box);
       setText('#amTotal', money.format(res.totalRepaid), box);
       setText('#amRatio', (res.totalInterest / amount * 100).toFixed(0) + '%', box);
@@ -421,14 +519,31 @@
           money.format(r.interest) + '</td><td>' + money.format(cumI) + '</td><td>' + money.format(r.balance) + '</td></tr>';
       }).join('');
 
+      var exBox = $('#amExImpact', box);
+      if (exBox) {
+        exBox.hidden = !impact;
+        if (impact) {
+          setText('#amExNewTerm', impact.newTerm, exBox);
+          setText('#amExTimeSaved', impact.timeSaved, exBox);
+          setText('#amExInterestSaved', money.format(impact.interestSaved), exBox);
+          setText('#amExOrigTerm', impact.originalTerm, exBox);
+        }
+      }
+      showExtraSummary($('#amExSummary', box), impact);
+
+      var byYear = {};
+      res.rows.forEach(function (r) { byYear[r.year] = r.balance; });
       lineChart($('#amChart', box),
-        [0].concat(res.rows.map(function (r) { return r.year; })),
-        [amount].concat(res.rows.map(function (r) { return r.balance; })));
+        [0].concat(base.rows.map(function (r) { return r.year; })),
+        [amount].concat(base.rows.map(function (r) { return r.balance; })),
+        extra > 0 ? [amount].concat(base.rows.map(function (r) { return byYear[r.year] != null ? byYear[r.year] : 0; })) : null);
     }
 
     link(amtR, amtT, render);
     link(rateR, rateT, render, function (v) { return v.toFixed(2); });
     link(termR, termT, render, function (v) { return String(Math.round(v)); });
+    link(exR, exT, render);
+    $$('input[name="amExFreq"]', box).forEach(function (el) { el.addEventListener('change', render); });
 
     wirePdf($('#amPdf', box), $('#amPdfErr', box), function () { return last; }, schedulePdf,
       'kiwi-financial-amortisation-schedule.pdf');
@@ -448,6 +563,7 @@
     'repayments and costs will depend on the lender, loan structure, the rate and terms approved, any fees, and ' +
     'individual circumstances, and may change. All lending is subject to lender criteria and responsible lending ' +
     'obligations under the CCCFA.';
+  var PDF_EXTRA_NOTE = ' Extra repayments are assumed to be paid on time every period. Some lenders limit or charge for extra repayments, particularly on fixed rates, so check with your lender first.';
   var PDF_LICENCE = 'Kiwi Financial Solutions Limited (FSP1005296) is authorised under the financial advice provider ' +
     'licence of Link Financial Group 2022 Limited (FSP1004590).';
 
@@ -583,6 +699,18 @@
     return doc;
   }
 
+  /** Extra-repayment lines for the PDF summary. Empty when no extra was entered. */
+  function extraPdfRows(d) {
+    if (!(d.extra > 0) || !d.impact) return [];
+    return [
+      ['Repayment including extra', money2.format(d.combined) + ' ' + FREQ_LABEL[d.freq || 'monthly']],
+      ['Extra repayment', money2.format(d.extra) + ' ' + FREQ_LABEL[d.exFreq]],
+      ['Loan paid off in', d.impact.newTerm + ' (instead of ' + d.impact.originalTerm + ')'],
+      ['Time saved', d.impact.timeSaved],
+      ['Interest saved', money.format(d.impact.interestSaved)]
+    ];
+  }
+
   function schedulePdf(JsPDF, d, logo) {
     var cumI = 0;
     return buildPdf(JsPDF, logo, {
@@ -591,16 +719,17 @@
         ['Loan amount', money.format(d.amount)],
         ['Interest rate', d.rate.toFixed(2) + '% p.a. (assumed constant)'],
         ['Loan term', d.years + ' years, monthly repayments'],
-        ['Estimated monthly repayment', money2.format(d.res.payment)],
+        ['Estimated monthly repayment', money2.format(d.res.payment)]
+      ].concat(extraPdfRows(d)).concat([
         ['Estimated total interest', money.format(d.res.totalInterest)],
         ['Estimated total repaid', money.format(d.res.totalRepaid)]
-      ],
+      ]),
       head: ['Year', 'Principal paid', 'Interest paid', 'Cumulative interest', 'Closing balance'],
       body: d.res.rows.map(function (r) {
         cumI += r.interest;
         return [String(r.year), money.format(r.principal), money.format(r.interest), money.format(cumI), money.format(r.balance)];
       }),
-      disclaimer: PDF_DISCLAIMER
+      disclaimer: d.extra > 0 ? PDF_DISCLAIMER.replace('no extra repayments', 'only the extra repayments entered') + PDF_EXTRA_NOTE : PDF_DISCLAIMER
     });
   }
 
@@ -615,15 +744,16 @@
         ['Interest rate', d.rate.toFixed(2) + '% p.a. (assumed constant)'],
         ['Loan term', d.years + ' years, ' + FREQ_LABEL[d.freq].replace('per ', '') + ' repayments'],
         ['Estimated repayment (' + FREQ_LABEL[d.freq] + ')', money2.format(d.res.payment)],
-        ['Number of payments', num.format(d.res.periods)],
+        ['Number of payments', num.format(d.res.periods)]
+      ].concat(extraPdfRows(d)).concat([
         ['Estimated total interest', money.format(d.res.totalInterest)],
         ['Estimated total repaid', money.format(d.res.totalRepaid)]
-      ],
+      ]),
       head: ['Year', 'Principal paid', 'Interest paid', 'Closing balance'],
       body: d.res.rows.map(function (r) {
         return [String(r.year), money.format(r.principal), money.format(r.interest), money.format(r.balance)];
       }),
-      disclaimer: PDF_DISCLAIMER_REPAY
+      disclaimer: d.extra > 0 ? PDF_DISCLAIMER_REPAY + PDF_EXTRA_NOTE : PDF_DISCLAIMER_REPAY
     });
   }
   w.KFSCalc = {

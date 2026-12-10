@@ -134,14 +134,28 @@
             <p class="field-note">Paying fortnightly instead of monthly knocks years off most 30-year loans.</p>
           </div>
 
+          <div class="field">
+            <label for="exText">Extra repayment <span class="hint">Optional</span></label>
+            <div class="input-money"><span class="prefix">$</span>
+              <input type="text" id="exText" inputmode="numeric" value="0"></div>
+            <input type="range" id="exRange" min="0" max="10000" step="50" value="0" aria-label="Extra repayment amount">
+            <div class="range-ends"><span>$0</span><span>$10k</span></div>
+            <div class="toggle-row" role="radiogroup" aria-label="Extra repayment frequency" style="margin-top:12px">
+              <input type="radio" name="exFreq" id="exw" value="weekly"><label for="exw">Weekly</label>
+              <input type="radio" name="exFreq" id="exf" value="fortnightly" checked><label for="exf">Fortnightly</label>
+              <input type="radio" name="exFreq" id="exm" value="monthly"><label for="exm">Monthly</label>
+            </div>
+            <p class="field-note">Paying more than the minimum clears your loan sooner. Check your lender allows extra repayments, especially on fixed rates.</p>
+          </div>
           <p class="nudge" id="lvrNote" hidden></p>
         </div>
 
         <div class="calc__results">
           <div class="result-hero">
-            <small>Your estimated repayment</small>
+            <small id="outHeroLabel">Your estimated repayment</small>
             <div class="amount star" id="outPayment">$0.00</div>
             <div class="per" id="outFreq">per fortnight</div>
+            <div id="outBreakdown" hidden style="margin-top:8px;font-size:.9rem;color:rgba(255,255,255,.8)"></div>
           </div>
 
           <div class="chart-box"><canvas id="chartSplit" role="img" aria-label="Doughnut chart showing principal versus interest"></canvas></div>
@@ -150,6 +164,13 @@
             <span><i style="background:#FF6B35"></i>Interest <b id="legendInterest"></b></span>
           </div>
 
+          <p class="nudge" id="exSummary" hidden></p>
+          <div class="result-rows" id="exImpact" hidden>
+            <div class="result-row"><span>Loan paid off in</span><b id="exNewTerm">-</b></div>
+            <div class="result-row"><span>Time saved</span><b id="exTimeSaved">-</b></div>
+            <div class="result-row"><span>Interest saved</span><b id="exInterestSaved" style="color:var(--accent-600)">-</b></div>
+            <div class="result-row"><span>Without extra repayments</span><b id="exOrigTerm">-</b></div>
+          </div>
           <div class="result-rows">
             <div class="result-row"><span>Loan amount</span><b id="outLoan">$0</b></div>
             <div class="result-row"><span>Loan to value ratio (LVR)</span><b id="outLvr">0%</b></div>

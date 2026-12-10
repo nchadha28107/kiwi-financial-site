@@ -109,8 +109,28 @@
             <div class="range-ends"><span>1 yr</span><span>30 yrs</span></div>
           </div>
 
+          <div class="field">
+            <label for="amExText">Extra repayment <span class="hint">Optional</span></label>
+            <div class="input-money"><span class="prefix">$</span>
+              <input type="text" id="amExText" inputmode="numeric" value="0"></div>
+            <input type="range" id="amExRange" min="0" max="10000" step="50" value="0" aria-label="Extra repayment amount">
+            <div class="range-ends"><span>$0</span><span>$10k</span></div>
+            <div class="toggle-row" role="radiogroup" aria-label="Extra repayment frequency" style="margin-top:12px">
+              <input type="radio" name="amExFreq" id="amExm" value="monthly" checked><label for="amExm">Monthly</label>
+              <input type="radio" name="amExFreq" id="amExf" value="fortnightly"><label for="amExf">Fortnightly</label>
+            </div>
+            <p class="field-note">Paying more than the minimum clears your loan sooner. Check your lender allows extra repayments, especially on fixed rates.</p>
+          </div>
+          <p class="nudge" id="amExSummary" hidden></p>
+          <div class="result-rows" id="amExImpact" hidden>
+            <div class="result-row"><span>Loan paid off in</span><b id="amExNewTerm">-</b></div>
+            <div class="result-row"><span>Time saved</span><b id="amExTimeSaved">-</b></div>
+            <div class="result-row"><span>Interest saved</span><b id="amExInterestSaved" style="color:var(--accent-600)">-</b></div>
+            <div class="result-row"><span>Without extra repayments</span><b id="amExOrigTerm">-</b></div>
+          </div>
           <div class="result-rows">
-            <div class="result-row"><span>Estimated monthly repayment</span><b class="star" id="amPayment">$0</b></div>
+            <div class="result-row"><span id="amPayLabel">Estimated monthly repayment</span><b class="star" id="amPayment">$0</b></div>
+            <div class="result-row" id="amMinRow" hidden><span>Minimum + extra</span><b id="amMinPayment">-</b></div>
             <div class="result-row"><span>Total interest</span><b class="star" id="amInterest">$0</b></div>
             <div class="result-row"><span>Total repaid</span><b class="star" id="amTotal">$0</b></div>
             <div class="result-row"><span>Interest as % of loan</span><b id="amRatio">0%</b></div>
@@ -147,7 +167,7 @@
           </div>
           <p class="disclaimer" style="margin-top:18px">*Results are estimates for illustration only. They are not a quote,
             a pre-approval, an offer of finance or financial advice. They use the figures you enter and assume monthly
-            repayments, no extra repayments and an interest rate that stays the same for the whole term. Your actual
+            repayments, no extra repayments unless you enter one, and an interest rate that stays the same for the whole term. Your actual
             repayments, interest and balances will depend on the lender, the rate and terms you are approved for, any fees,
             and your circumstances, and may change. All lending is subject to lender criteria and responsible lending checks.</p>
         </div>

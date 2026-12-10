@@ -184,7 +184,7 @@ const SERVICES = [
     lede: 'The right structure at property one is what makes property three possible. We plan the whole runway, not just this deal.',
     whatTitle: 'What is investment lending and who is it for?',
     what: [
-      'Investment lending is borrowing secured against a property you will rent out rather than live in. Reserve Bank LVR restrictions mean investors generally need a 30% deposit, although new builds are often exempt and can be funded with as little as 20%.',
+      'Investment lending is borrowing secured against a property you will rent out rather than live in. Reserve Bank LVR restrictions mean investors generally need a 30% deposit, although new builds are often exempt and can be funded with as little as 10%.',
       'It suits anyone releasing equity from their own home to buy a rental, investors adding to an existing portfolio, and people restructuring a former family home into a rental. How the loans are split and secured matters enormously for flexibility and tax treatment later.'
     ],
     benefits: [
@@ -194,7 +194,7 @@ const SERVICES = [
       ['Portfolio runway planning', 'We model what your next two purchases need to look like so you do not hit a servicing wall.']
     ],
     eligibility: [
-      '30% deposit for an existing property, or around 20% for a qualifying new build',
+      '30% deposit for an existing property, or around 10% for a qualifying new build',
       'Equity in an existing property, or cash savings',
       'Income that services the debt at the lender&rsquo;s test rate, with rental income shaded (usually 75&ndash;80%)',
       'A credible rental appraisal from a property manager or agent',
@@ -202,7 +202,7 @@ const SERVICES = [
     ],
     calc: { slug: 'repayment-calculator', name: 'Repayment calculator', blurb: 'Model the loan on your next rental and see how the repayments stack up against the likely rent.' },
     faqs: [
-      ['How much deposit do I need for a rental?', 'Generally 30% for an existing property under current Reserve Bank restrictions. Qualifying new builds are exempt and can often be funded at 80% LVR. Deposit can come from cash or equity released from another property.'],
+      ['How much deposit do I need for a rental?', 'Generally 30% for an existing property under current Reserve Bank restrictions. Qualifying new builds are exempt and can often be funded at 90% LVR. Deposit can come from cash or equity released from another property.'],
       ['Can I use the equity in my own home?', 'Yes, this is how most investors fund their first rental. We set it up as a separate loan split so the borrowing attributable to the investment is cleanly identifiable for your accountant.'],
       ['Is interest on an investment loan tax deductible?', 'The rules changed several times recently and depend on when the property was acquired and whether it is a new build. Deductibility is a tax question &mdash; we structure the lending so your accountant has clean numbers to work with.'],
       ['Should I cross-secure my properties?', 'Generally no. Cross-securing means every property secures every loan, which makes selling one or moving a single loan to a better lender far harder. We set up standalone security wherever the numbers allow.'],

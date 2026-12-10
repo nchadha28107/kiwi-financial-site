@@ -167,7 +167,7 @@ function header(R, page) {
 
 function footer(R) {
   const year = new Date().getFullYear();
-  const lenderNames = lenders().map((l) => l.name).join(' &middot; ');
+  const lenderNames = lenders().filter((l) => !l.hidden).map((l) => l.name).join(' &middot; ');
 
   return '<footer class="site-footer footer">' +
       '<div class="wrap">' +
@@ -255,8 +255,8 @@ function tickList(points) {
 }
 
 function lenderMarquee(R) {
-  // Only lenders we actively recommend. Lenders flagged recommend:false stay in the footer list only.
-  const items = lenders().filter((l) => l.recommend !== false).map((l) =>
+  // Only lenders we actively recommend. recommend:false lenders stay in the footer list only; hidden:true lenders appear nowhere.
+  const items = lenders().filter((l) => !l.hidden && l.recommend !== false).map((l) =>
     `<div class="lender"><img src="${R}${l.logo}" width="120" height="48" loading="lazy"` +
     `${l.invert ? ' class="is-inverted"' : ''} alt="${l.name} \u2014 NZ home loan rates"></div>`).join('');
   return items + items; // duplicated so the -50% marquee keyframe loops seamlessly

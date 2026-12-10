@@ -37,11 +37,15 @@
       lastUpdated: new Date(json.last_updated),
       ageDays: Math.floor(age),
       stale: json.stale != null ? json.stale : age > 7,
-      // Lenders flagged recommend:false in data/lenders.json (TSB, Heartland, ICBC, Bank of China) are on
+      // Lenders flagged recommend:false in data/lenders.json (Heartland, ICBC) are on
       // our panel but never shown in rate comparisons, rankings or "best rate" suggestions. Filtering here,
       // once, covers the ticker, rates table, best-value table, calculator rate picker and hero panel.
+      // Lenders flagged hidden:true (currently TSB, Bank of China) keep their rates collected in the background
+      // but are never shown anywhere. Remove the flag in data/lenders.json to bring one back.
       rows: rows.filter(function (r) {
-        return !lenderIndex[r.slug] || lenderIndex[r.slug].recommend !== false;
+        if (!Object.keys(lenderIndex).length) return true;
+        var m = lenderIndex[r.slug];
+        return !m || (m.recommend !== false && !m.hidden);
       }).map(function (r) {
         var meta = lenderIndex[r.slug] || {};
         return {
@@ -116,7 +120,7 @@
       .sort(function (a, b) { return a.net - b.net; });
   }
 
-  /* Lenders eligible for the home-page Live lender comparison (top three). SBS is deliberately excluded. */
+  /* Lenders eligible for the home-page Live lender comparison (top four). SBS is deliberately excluded. */
   var HERO_LENDERS = ['anz', 'asb', 'bnz', 'kiwibank', 'westpac'];
 
   /* Standard wording for any table of advertised rates. */
@@ -357,7 +361,7 @@
       // Hero panel ranks only our focus lenders. Other lenders stay in the ticker, table and calculators.
       var rows = st.data.rows.filter(function (r) { return r.fixed_1y != null && HERO_LENDERS.indexOf(r.slug) !== -1; })
         .sort(function (a, b) { return a.fixed_1y - b.fixed_1y; });
-      var top = rows.slice(0, 3);
+      var top = rows.slice(0, 4);
 
       list.innerHTML = top.map(function (r, i) {
         return '<li class="hero-rates__row">' +

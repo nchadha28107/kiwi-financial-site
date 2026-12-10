@@ -38,8 +38,7 @@
   "telephone": "+64273030000",
   "email": "info@kiwifinancial.co.nz",
   "areaServed": "Auckland, New Zealand",
-  "address": { "@type": "PostalAddress", "addressLocality": "Auckland", "addressCountry": "NZ" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "87" }
+  "address": { "@type": "PostalAddress", "addressLocality": "Auckland", "addressCountry": "NZ" }
 }
 </script>
 <!--kfs:schema-->
@@ -179,12 +178,7 @@
         "url": "https://kiwifinancial.co.nz/services/insurance.html"
       }
     }
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "87"
-  }
+  ]
 }
 </script>
 <!--/kfs:schema--></head>
@@ -237,6 +231,7 @@
               <span class="hero-rates__live"><i class="live-dot" aria-hidden="true"></i><span id="heroRatesStamp">loading&hellip;</span></span>
             </div>
             <ul class="hero-rates__list" id="heroRatesList">
+              <li class="hero-rates__row"><span class="sk sk--chip"></span><span class="sk sk--text"></span><span class="sk sk--val"></span></li>
               <li class="hero-rates__row"><span class="sk sk--chip"></span><span class="sk sk--text"></span><span class="sk sk--val"></span></li>
               <li class="hero-rates__row"><span class="sk sk--chip"></span><span class="sk sk--text"></span><span class="sk sk--val"></span></li>
               <li class="hero-rates__row"><span class="sk sk--chip"></span><span class="sk sk--text"></span><span class="sk sk--val"></span></li>
@@ -385,30 +380,39 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow">How it works</span>
-        <h2>Three steps to sorted</h2>
-        <p>No jargon, no runaround. We handle the lenders so you can get on with life.</p>
+        <h2>Six steps from first chat to settled</h2>
+        <p>The same advice process professional advisers follow across New Zealand. Nothing skipped, no jargon.</p>
       </div>
 
-      <ol class="steps">
-        <li class="step" data-reveal>
-          <div class="step__num"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
-          <span class="step__badge">1</span>
-          <h3>Tell us what you need</h3>
-          <p>A quick online application or a 15-minute chat &mdash; in person, by video, or over the phone.</p>
+      <div class="ring" data-reveal>
+        <div class="ring__visual"><svg class="ring__svg" viewBox="0 0 400 400" role="img" aria-label="Our six-step process: engagement, discovery, research and analysis, recommendation, implementation, ongoing review, then back to the start"><g fill="none" stroke-width="38"><path class="ring__arc ring__arc--1" d="M207.7 52.2 A148 148 0 0 1 324.1 119.4" stroke="#1A3C5E"/><path class="ring__arc ring__arc--2" d="M331.9 132.8 A148 148 0 0 1 331.9 267.2" stroke="#2F6690"/><path class="ring__arc ring__arc--3" d="M324.1 280.6 A148 148 0 0 1 207.7 347.8" stroke="#3A9AB8"/><path class="ring__arc ring__arc--4" d="M192.3 347.8 A148 148 0 0 1 75.9 280.6" stroke="#00B89C"/><path class="ring__arc ring__arc--5" d="M68.1 267.2 A148 148 0 0 1 68.1 132.8" stroke="#F2A33A"/><path class="ring__arc ring__arc--6" d="M75.9 119.4 A148 148 0 0 1 192.3 52.2" stroke="#FF6B35"/></g><g class="ring__node ring__node--1"><circle cx="274.0" cy="71.8" r="25" fill="#fff" stroke="#1A3C5E" stroke-width="4"/><text x="274.0" y="71.8" text-anchor="middle" dominant-baseline="central" fill="#1A3C5E">1</text></g><g class="ring__node ring__node--2"><circle cx="348.0" cy="200.0" r="25" fill="#fff" stroke="#2F6690" stroke-width="4"/><text x="348.0" y="200.0" text-anchor="middle" dominant-baseline="central" fill="#2F6690">2</text></g><g class="ring__node ring__node--3"><circle cx="274.0" cy="328.2" r="25" fill="#fff" stroke="#3A9AB8" stroke-width="4"/><text x="274.0" y="328.2" text-anchor="middle" dominant-baseline="central" fill="#3A9AB8">3</text></g><g class="ring__node ring__node--4"><circle cx="126.0" cy="328.2" r="25" fill="#fff" stroke="#00B89C" stroke-width="4"/><text x="126.0" y="328.2" text-anchor="middle" dominant-baseline="central" fill="#00B89C">4</text></g><g class="ring__node ring__node--5"><circle cx="52.0" cy="200.0" r="25" fill="#fff" stroke="#F2A33A" stroke-width="4"/><text x="52.0" y="200.0" text-anchor="middle" dominant-baseline="central" fill="#F2A33A">5</text></g><g class="ring__node ring__node--6"><circle cx="126.0" cy="71.8" r="25" fill="#fff" stroke="#FF6B35" stroke-width="4"/><text x="126.0" y="71.8" text-anchor="middle" dominant-baseline="central" fill="#FF6B35">6</text></g><circle cx="200" cy="200" r="86" fill="#1A3C5E"/><text class="ring__hub" x="200" y="188" text-anchor="middle" fill="#fff">How we work</text><text class="ring__hub-sub" x="200" y="216" text-anchor="middle" fill="#9fe6da">6 steps, then repeat</text></svg></div>
+        <ol class="ring__steps">
+        <li class="ring__step ring__step--1" data-reveal>
+          <span class="ring__num" style="background:#1A3C5E">1</span>
+          <div><h3>Engagement</h3><p class="ring__tag">Quick chat</p><p>A short chat about your goals and how we work, including our fees. No obligation.</p></div>
         </li>
-        <li class="step" data-reveal="120">
-          <div class="step__num"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <span class="step__badge">2</span>
-          <h3>We compare 35+ lenders</h3>
-          <p>We shop your deal across the main banks and non-bank lenders, then explain the trade-offs in plain English.</p>
+        <li class="ring__step ring__step--2" data-reveal="80">
+          <span class="ring__num" style="background:#2F6690">2</span>
+          <div><h3>Discovery</h3><p class="ring__tag">Your full picture</p><p>We gather your income, spending, savings and debts, and what matters most to you.</p></div>
         </li>
-        <li class="step" data-reveal="240">
-          <div class="step__num"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2 4-4"/><path d="M3 10h4l3-3 4 4 3-3h4"/><path d="M3 10v7a2 2 0 0 0 2 2h3"/></svg></div>
-          <span class="step__badge">3</span>
-          <h3>We manage it to settlement</h3>
-          <p>Paperwork, lender questions, solicitor coordination &mdash; we drive the process right through to your keys.</p>
+        <li class="ring__step ring__step--3" data-reveal="160">
+          <span class="ring__num" style="background:#3A9AB8">3</span>
+          <div><h3>Research & analysis</h3><p class="ring__tag">Lender comparison</p><p>We compare 35+ lenders and structures against your situation and shortlist the best fits.</p></div>
         </li>
-      </ol>
+        <li class="ring__step ring__step--4" data-reveal="240">
+          <span class="ring__num" style="background:#00B89C">4</span>
+          <div><h3>Recommendation</h3><p class="ring__tag">Plain-English advice</p><p>You get a written recommendation with the reasons and the trade-offs, so you can decide with confidence.</p></div>
+        </li>
+        <li class="ring__step ring__step--5" data-reveal="320">
+          <span class="ring__num" style="background:#F2A33A">5</span>
+          <div><h3>Implementation</h3><p class="ring__tag">Right through to settlement</p><p>We lodge the application, answer lender questions and coordinate your solicitor until you get the keys.</p></div>
+        </li>
+        <li class="ring__step ring__step--6" data-reveal="400">
+          <span class="ring__num" style="background:#FF6B35">6</span>
+          <div><h3>Ongoing review</h3><p class="ring__tag">We stay in touch</p><p>We check in as your fixed term ends or your life changes, so your loan keeps fitting.</p></div>
+        </li>
+        </ol>
+      </div>
 
       <div class="btn-row" style="justify-content:center;margin-top:44px" data-reveal>
         <a class="btn btn--cta" href="apply.html">Start your application</a>
@@ -477,7 +481,8 @@
   </section>
 
   <!-- 8 ------------------------------------------------------ TESTIMONIALS -->
-  <section class="section section--light">
+  <!-- Hidden until real Google reviews and the Google Business Profile link are available. Remove 'hidden' to show. -->
+  <section class="section section--light" hidden>
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow">Social proof</span>
@@ -546,7 +551,7 @@
 
 </main>
 
-<!--kfs:footer--><footer class="site-footer footer"><div class="wrap"><div class="footer__grid"><div class="footer__brand"><a class="logo-link" href="index.html" aria-label="Kiwi Financial Solutions - home"><img src="assets/images/logo.png" srcset="assets/images/logo.png 1x, assets/images/logo@2x.png 2x, assets/images/logo@3x.png 3x" width="200" height="104" style="width:160px" alt="Kiwi Financial Solutions - Auckland Mortgage Advisers"></a><p>Independent mortgage advisers in Auckland. We compare 35+ lenders so you get the right loan - not just the one your bank sells.</p></div><div><h5>Services</h5><a href="services/home-loans.html">Home Loans</a><a href="services/refinance.html">Refinance & Refix</a><a href="services/construction-loans.html">Construction & Development</a><a href="services/asset-finance.html">Asset Finance</a><a href="services/commercial-loans.html">Commercial & Business</a><a href="services/investment-property.html">Investment Property</a><a href="services/insurance.html">Health & Risk Insurance</a></div><div><h5>Tools</h5><a href="tools/repayment-calculator.html">Repayment Calculator</a><a href="tools/refinance-calculator.html">Refinance Savings</a><a href="tools/amortisation-calculator.html">Amortisation Schedule</a><a href="tools/rates.html">Today’s Rates</a><a href="apply.html">Apply Online</a></div><div><h5>Get in touch</h5><ul class="footer__contact"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+64273030000" style="padding:0">027 303 0000</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:info@kiwifinancial.co.nz" style="padding:0">info@kiwifinancial.co.nz</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Auckland, New Zealand</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon-Fri 9:30am-6:30pm<br>Sat by appointment</span></li></ul></div></div><div class="footer__lenders"><strong>Lenders we compare</strong><span>ANZ &middot; ASB &middot; BNZ &middot; Westpac &middot; Kiwibank &middot; TSB &middot; SBS Bank &middot; The Co-operative Bank &middot; Heartland Bank &middot; ICBC New Zealand &middot; Bank of China NZ</span></div><div class="footer__legal"><div class="links"><a href="about.html">About Us</a><a href="legal/disclaimer.html">Website Disclaimer</a><a href="legal/privacy.html">Privacy Policy</a><a href="legal/disclosure.html">Disclosure Statement</a></div><p>Link Financial Group 2022 Limited (FSP1004590) holds a licence issued by the Financial Markets Authority to provide financial advice. Kiwi Financial Solutions Limited (FSP1005296) is authorised by that licence to provide financial advice. A copy of our disclosure statement is available free of charge on request. Information on this website is general in nature and does not take your personal circumstances into account. It is not personalised financial advice. All lending is subject to lender criteria, responsible lending obligations under the CCCFA, and approval. Calculator results are estimates only and do not constitute financial advice.</p><div class="footer__bottom"><span>&copy; 2026 Kiwi Financial Solutions. All rights reserved.</span><span>Let’s grow together.</span></div></div></div></footer><!--/kfs:footer-->
+<!--kfs:footer--><footer class="site-footer footer"><div class="wrap"><div class="footer__grid"><div class="footer__brand"><a class="logo-link" href="index.html" aria-label="Kiwi Financial Solutions - home"><img src="assets/images/logo.png" srcset="assets/images/logo.png 1x, assets/images/logo@2x.png 2x, assets/images/logo@3x.png 3x" width="200" height="104" style="width:160px" alt="Kiwi Financial Solutions - Auckland Mortgage Advisers"></a><p>Independent mortgage advisers in Auckland. We compare 35+ lenders so you get the right loan - not just the one your bank sells.</p></div><div><h5>Services</h5><a href="services/home-loans.html">Home Loans</a><a href="services/refinance.html">Refinance & Refix</a><a href="services/construction-loans.html">Construction & Development</a><a href="services/asset-finance.html">Asset Finance</a><a href="services/commercial-loans.html">Commercial & Business</a><a href="services/investment-property.html">Investment Property</a><a href="services/insurance.html">Health & Risk Insurance</a></div><div><h5>Tools</h5><a href="tools/repayment-calculator.html">Repayment Calculator</a><a href="tools/refinance-calculator.html">Refinance Savings</a><a href="tools/amortisation-calculator.html">Amortisation Schedule</a><a href="tools/rates.html">Today’s Rates</a><a href="apply.html">Apply Online</a></div><div><h5>Get in touch</h5><ul class="footer__contact"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+64273030000" style="padding:0">027 303 0000</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:info@kiwifinancial.co.nz" style="padding:0">info@kiwifinancial.co.nz</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Auckland, New Zealand</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon-Fri 9:30am-6:30pm<br>Sat by appointment</span></li></ul></div></div><div class="footer__lenders"><strong>Lenders we compare</strong><span>ANZ &middot; ASB &middot; BNZ &middot; Westpac &middot; Kiwibank &middot; SBS Bank &middot; The Co-operative Bank &middot; Heartland Bank &middot; ICBC New Zealand</span></div><div class="footer__legal"><div class="links"><a href="about.html">About Us</a><a href="legal/disclaimer.html">Website Disclaimer</a><a href="legal/privacy.html">Privacy Policy</a><a href="legal/disclosure.html">Disclosure Statement</a></div><p>Link Financial Group 2022 Limited (FSP1004590) holds a licence issued by the Financial Markets Authority to provide financial advice. Kiwi Financial Solutions Limited (FSP1005296) is authorised by that licence to provide financial advice. A copy of our disclosure statement is available free of charge on request. Information on this website is general in nature and does not take your personal circumstances into account. It is not personalised financial advice. All lending is subject to lender criteria, responsible lending obligations under the CCCFA, and approval. Calculator results are estimates only and do not constitute financial advice.</p><div class="footer__bottom"><span>&copy; 2026 Kiwi Financial Solutions. All rights reserved.</span><span>Let’s grow together.</span></div></div></div></footer><!--/kfs:footer-->
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script src="assets/js/config.js" defer></script>

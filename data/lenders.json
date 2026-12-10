@@ -40,7 +40,8 @@
     "colour": "#00447C",
     "logo": "assets/logos/tsb.svg",
     "invert": false,
-    "recommend": false
+    "recommend": false,
+    "hidden": true
   },
   {
     "slug": "sbs",
@@ -78,6 +79,7 @@
     "colour": "#A3122B",
     "logo": "assets/logos/boc.png",
     "invert": false,
-    "recommend": false
+    "recommend": false,
+    "hidden": true
   }
 ]

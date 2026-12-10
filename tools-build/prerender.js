@@ -68,8 +68,9 @@ function localBusiness() {
     makesOffer: L.SERVICES.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.blurb, url: `${L.ORIGIN}/services/${s.slug}.html` }
-    })),
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '87' }
+    }))
+    // aggregateRating removed until real Google review figures are available. When they are, add back:
+    // aggregateRating: { '@type': 'AggregateRating', ratingValue: '<real>', reviewCount: '<real>' }
   };
 }
 

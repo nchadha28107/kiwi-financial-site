@@ -36,7 +36,7 @@ const INSTITUTIONS = {
   anz:         { api: 'ANZ',               products: ['Special', 'Standard'] },
   asb:         { api: 'ASB',               products: ['Standard'] },
   bnz:         { api: 'BNZ',               products: ['Standard'] },
-  westpac:     { api: 'Westpac',           products: ['Special', 'Standard'] },
+  westpac:     { api: 'Westpac',           products: ['Choices Fixed', 'Standard'] }, // fixed terms live in 'Choices Fixed'; floating in 'Standard'
   kiwibank:    { api: 'Kiwibank',          products: ['Special', 'Standard'] },
   tsb:         { api: 'TSB Bank',          products: ['Special', 'Standard'] },
   sbs:         { api: 'SBS Bank',          products: ['Special', 'Residential'] },
